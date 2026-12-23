@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarificador Box Cube Gym</title>
+<meta name="claude:search" content="Configurador interactivo de precios para gimnasios contenedor Box Cube Gym. Flujo secuencial: modelo vacío, color, accesorios fijos, equipamiento por categorías, transporte, comentarios y resumen con envío a Odoo CRM. Precios reales y fotos de producto.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="imgs/pdf-assets.js"></script>
+<style>
+:root{--display:'Barlow Condensed',sans-serif;--body:'Inter',-apple-system,sans-serif;--accent:#FF6B00;--accent-hover:#e55e00;--dark:#0a0a0a;--dark-2:#1a1a1a;--light:#f7f5f2;--light-2:#efece6;--text:#2f333c;--muted:#777;--border:#ddd;--success:#2e7d32;--radius:12px;--shadow:0 4px 20px rgba(0,0,0,.08)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--text);background:var(--light);line-height:1.5;-webkit-font-smoothing:antialiased}
+</style>
+<style>
+.hdr{background:var(--dark);padding:14px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100}
+.logo{font-family:var(--display);color:#fff;font-size:22px;font-weight:700;letter-spacing:.04em}.logo span{color:var(--accent)}
+.hdr-sub{color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="logo">BOX<span>CUBE</span>GYM</div><div class="hdr-sub">Configurador de Precios</div></header>
+
+<style>
+.app{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+
+/* Progress bar */
+.progress{margin:24px 0 8px;display:flex;align-items:center;gap:0}
+.prog-seg{flex:1;height:6px;background:var(--light-2);transition:background .3s}
+.prog-seg:first-child{border-radius:3px 0 0 3px}.prog-seg:last-child{border-radius:0 3px 3px 0}
+.prog-seg.done{background:var(--dark)}.prog-seg.active{background:var(--accent)}
+.step-label{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
+.step-label strong{color:var(--dark);font-size:15px}
+
+.panel{display:none}.panel.visible{display:block}
+.title{font-family:var(--display);font-size:clamp(30px,5vw,46px);font-weight:800;color:var(--dark);margin:0 0 6px;line-height:1.1}
+.sub{color:var(--muted);font-size:15px;margin-bottom:24px}
+
+/* Nav buttons — top + bottom */
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav-top{margin-bottom:24px}.nav-bot{margin-top:32px}
+.btn{font-family:var(--display);font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:none;border-radius:var(--radius);cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-lg{font-size:16px;padding:16px 32px}
+.btn-sm{font-size:13px;padding:10px 20px}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-hover)}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--text)}.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-dark{background:var(--dark);color:#fff}.btn-dark:hover{background:var(--dark-2)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn-ghost{background:none;border:none;color:var(--muted);font-family:var(--display);font-size:14px;font-weight:500;cursor:pointer;padding:10px 4px;text-decoration:underline}.btn-ghost:hover{color:var(--accent)}
+
+/* Model cards */
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.mcard{background:#fff;border:3px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all .2s}
+.mcard:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-2px)}
+.mcard.sel{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,107,0,.15)}
+.mcard img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;padding:16px}
+.mcard-body{padding:20px 22px 24px}
+.mcard-name{font-family:var(--display);font-size:28px;font-weight:800;color:var(--dark)}
+.mcard-price{font-family:var(--display);font-size:32px;font-weight:800;color:var(--accent);margin:4px 0 14px}
+.mcard-price small{font-size:14px;font-weight:500;color:var(--muted)}
+.mcard-specs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mcard-spec{background:var(--light);border-radius:8px;padding:10px 14px;text-align:center}
+.mcard-spec.hl{background:#FFF0E0;border:1px solid #FFD9B3}
+.mcard-spec.hl .val{color:var(--accent)}
+.mcard-spec .val{font-family:var(--display);font-size:18px;font-weight:700;color:var(--dark)}
+.mcard-spec .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+
+/* Colors */
+.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.cswatch{border:3px solid var(--border);border-radius:var(--radius);cursor:pointer;overflow:hidden;transition:all .2s;background:#fff}
+.cswatch:hover{border-color:var(--accent);transform:translateY(-2px)}.cswatch.sel{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,107,0,.15)}
+.cswatch-block{height:80px}.cswatch-name{padding:8px;font-size:11px;font-weight:600;text-align:center;text-transform:uppercase;letter-spacing:.03em}
+
+/* Accessory grid */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.aitem{background:#fff;border:2px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;align-items:center;transition:all .15s}
+.aitem:hover{border-color:var(--accent)}.aitem.sel{border-color:var(--accent);background:rgba(255,107,0,.02)}
+.athumb{width:72px;height:72px;object-fit:cover;flex-shrink:0;background:var(--light-2)}.athumb-ph{width:72px;height:72px;flex-shrink:0;background:var(--light-2);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--border)}
+.abody{flex:1;min-width:0;padding:8px 12px}
+.aname{font-weight:600;font-size:13px;line-height:1.3}
+.aprice{font-family:var(--display);font-size:16px;font-weight:700;color:var(--accent);margin-top:1px}
+.aqty{display:flex;align-items:center;gap:6px;flex-shrink:0;padding-right:12px}
+.aqty button{width:34px;height:34px;border:2px solid var(--border);border-radius:8px;background:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dark);transition:all .15s}
+.aqty button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.aqty .qv{font-weight:700;min-width:20px;text-align:center;font-size:15px}
+
+.vgroup{margin-bottom:18px}
+.vgroup-title{font-family:var(--display);font-size:16px;font-weight:700;color:var(--dark);margin-bottom:8px;padding-bottom:4px;border-bottom:2px solid var(--light-2);display:flex;align-items:center;gap:8px}
+.vgroup-title img{width:40px;height:40px;border-radius:6px;object-fit:cover}
+.section-badge{display:inline-block;background:var(--accent);color:#fff;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle}
+
+/* Transport */
+.cp-wrap{max-width:360px;margin:0 auto;text-align:center}
+.cp-input{width:100%;padding:20px;border:3px solid var(--border);border-radius:var(--radius);font-size:32px;font-family:var(--display);font-weight:800;letter-spacing:.15em;text-align:center;transition:border .2s;outline:none}
+.cp-input:focus{border-color:var(--accent)}
+.cp-result{margin-top:20px;font-family:var(--display)}
+.cp-price{font-size:42px;font-weight:800;color:var(--accent)}
+.cp-km{font-size:14px;color:var(--muted);margin-top:2px}
+
+/* Comments */
+.comments-box{width:100%;min-height:120px;padding:16px;border:2px solid var(--border);border-radius:var(--radius);font-family:var(--body);font-size:15px;resize:vertical;outline:none;transition:border .2s}
+.comments-box:focus{border-color:var(--accent)}
+
+/* Summary */
+.sbox{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:24px}
+.ssec{margin-bottom:10px}
+.ssec-t{font-family:var(--display);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:6px 0 3px;border-bottom:1px solid var(--light-2)}
+.sline{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:14px}
+.sline .sl{color:var(--text)}.sline .sv{font-weight:600;white-space:nowrap}
+.sline.total{font-family:var(--display);font-size:28px;font-weight:800;color:var(--dark);border-top:3px solid var(--dark);padding-top:16px;margin-top:10px}
+.sline.total .sv{color:var(--accent)}
+.iva-row{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:14px;font-weight:500}
+.tog{width:48px;height:26px;background:var(--border);border-radius:13px;position:relative;cursor:pointer;transition:background .2s}
+.tog.on{background:var(--accent)}.tog::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.tog.on::after{transform:translateX(22px)}
+
+/* Lead form */
+.overlay{position:fixed;inset:0;background:rgba(10,10,10,.88);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}.overlay.hidden{display:none}
+.lform{background:#fff;border-radius:16px;padding:40px 36px;max-width:420px;width:100%;text-align:center}
+.lform h2{font-family:var(--display);font-size:28px;font-weight:800;margin-bottom:6px}
+.lform p{color:var(--muted);font-size:14px;margin-bottom:20px}
+.lform input{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:var(--radius);font-size:15px;font-family:var(--body);margin-bottom:10px;transition:border .15s;outline:none}
+.lform input:focus{border-color:var(--accent)}
+.lform .btn{width:100%;margin-top:6px}
+.lform .err{color:#c62828;font-size:13px;margin-top:4px;display:none}.lform .err.show{display:block}
+
+/* Float bar */
+.fbar{position:sticky;top:52px;left:0;right:0;background:var(--dark);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;z-index:90;font-family:var(--display)}.fbar.hidden{display:none}
+.fbar-left{color:var(--muted);font-size:13px}
+.fbar-price{color:#fff;font-size:18px;font-weight:700}.fbar-price span{color:var(--accent);font-size:24px;font-weight:800;margin-left:6px}
+.fbar-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-family:var(--display);font-size:13px;font-weight:700;text-transform:uppercase;cursor:pointer;letter-spacing:.04em}
+
+/* Confirm modal */
+.confirm-modal{position:fixed;inset:0;background:rgba(10,10,10,.7);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}.confirm-modal.hidden{display:none}
+.confirm-box{background:#fff;border-radius:16px;padding:40px;max-width:480px;width:100%;text-align:center}
+.confirm-box .check{width:64px;height:64px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:32px;color:#fff}
+
+@media(max-width:600px){
+  .app{padding:0 14px 40px}.models{grid-template-columns:1fr}.agrid{grid-template-columns:1fr}
+  .nav{flex-direction:column}.btn-lg{width:100%;justify-content:center}.btn-sm{width:100%;justify-content:center}
+  .btn-ghost{width:100%;text-align:center}.lform{padding:28px 18px}
+  .fbar{flex-wrap:wrap;gap:8px;padding:10px 14px}.fbar-price{font-size:15px}.fbar-price span{font-size:19px}
+  .mcard-price{font-size:26px}.cp-input{font-size:24px;padding:16px}.cp-price{font-size:32px}
+}
+</style>
+
+<div class="app"><div class="progress" id="progress"></div><div class="step-label" id="step-label"></div><div class="fbar hidden" id="fbar"><div><div class="fbar-left" id="f-items"></div><div class="fbar-price">Total:<span id="f-price"></span></div></div><button class="fbar-btn" onclick="goTo(STEPS.length-1)">Ver resumen →</button></div><div id="panels"></div></div>
+
+<div class="overlay" id="overlay">
+  <div class="lform">
+    <h2>Configura tu gimnasio</h2>
+    <p>Accede al tarificador con precios reales.<br>Sin compromiso.</p>
+    <input type="text" id="ln" placeholder="Tu nombre" autocomplete="name">
+    <input type="tel" id="lp" placeholder="Teléfono" autocomplete="tel">
+    <input type="email" id="le" placeholder="Email" autocomplete="email">
+    <div class="err" id="lerr">Por favor, completa todos los campos</div>
+    <button class="btn btn-primary btn-lg" onclick="submitLead()" style="width:100%">Acceder al configurador →</button>
+    <p style="margin-top:12px;font-size:11px;color:var(--muted)">Tus datos serán tratados conforme a nuestra política de privacidad</p>
+  </div>
+</div>
+
+<div class="confirm-modal hidden" id="confirm">
+  <div class="confirm-box">
+    <div class="check">✓</div>
+    <h2 style="font-family:var(--display);font-size:26px;font-weight:800;margin-bottom:8px">Presupuesto enviado</h2>
+    <p style="color:var(--muted);font-size:15px;margin-bottom:20px">Tu configuración se ha registrado correctamente. Hemos enviado el presupuesto a tu email y una copia a info@boxcubegym.com. Nuestro equipo comercial se pondrá en contacto contigo en las próximas 24 horas.</p>
+    <p style="font-size:14px;margin-bottom:4px"><strong>Referencia:</strong> <span id="conf-ref"></span></p>
+    <p style="font-size:14px;color:var(--muted)">Presupuesto enviado a tu email y a info@boxcubegym.com</p>
+    <button class="btn btn-primary btn-lg" style="margin-top:20px;width:100%" onclick="document.getElementById('confirm').classList.add('hidden')">Cerrar</button>
+  </div>
+</div>
+
+<script>
+const MODELS=[
+  {id:'atrio',name:'Atrio',price:14876,img:'imgs/schema-atrio.png',users:'4 – 6',size:'2,30 × 1,90 × 2,50 m',m2:'4,37',m3:'10,93',desc:'El más compacto'},
+  {id:'pizarro',name:'Pizarro',price:17355,img:'imgs/schema-pizarro.png',users:'8 – 12',size:'2,90 × 2,30 × 2,50 m',m2:'6,67',m3:'16,68',desc:'Robusto y versátil'},
+  {id:'magallanes',name:'Magallanes',price:19835,img:'imgs/schema-magallanes.png',users:'8 – 12',size:'2,30 × 3,90 × 2,50 m',m2:'8,97',m3:'22,43',desc:'El más grande'}
+];
+const COLORS=[{n:'Azul RAL 5010',h:'#0E4B8C'},{n:'Rojo RAL 3020',h:'#C1121C'},{n:'Verde RAL 6005',h:'#114232'},{n:'Negro RAL 9005',h:'#0A0A0A'},{n:'Gris RAL 7016',h:'#383E42'},{n:'Blanco RAL 9010',h:'#F1F0EA'},{n:'Naranja RAL 2004',h:'#E25303'},{n:'Beige RAL 1015',h:'#E6D2B5'}];
+const CC=900;
+
+const CATS=[
+  {id:200,name:'Accesorios Fijos',icon:'🔩',short:'Fijos',sub:'Racks, poleas, soportes de barra, landmine, cuerda de batalla…'},
+  {id:13,name:'Accesorios de Estructura',icon:'🏗️',short:'Estructura',sub:'Complementos para las estructuras del contenedor'},
+  {id:9,name:'Bancos y Maquinaria',icon:'🏋️',short:'Bancos',sub:'Bancos regulables, multipoleas, multipower…'},
+  {id:12,name:'Cardio',icon:'🫀',short:'Cardio',sub:'Air bike, bicis, cintas, remos, skierg…'},
+  {id:100,name:'Mancuernas',icon:'🔸',short:'Mancuernas',sub:'Mancuernas hexagonales de goma, todas las medidas'},
+  {id:101,name:'Kettlebells',icon:'🟠',short:'Kettlebells',sub:'Kettlebells de goma, de 2 a 30 kg'},
+  {id:102,name:'Discos',icon:'⚫',short:'Discos',sub:'TPU, olímpicos, bumper y body pump'},
+  {id:10,name:'Barras',icon:'💪',short:'Barras',sub:'Olímpica, hexagonal, romana, zeta, granjero…'},
+  {id:11,name:'Material Funcional',icon:'⚡',short:'Funcional',sub:'TRX, sacos, wall ball, slam ball, cuerdas…'},
+  {id:8,name:'Agarres para Poleas',icon:'🔗',short:'Agarres',sub:'Barras y agarres para las máquinas de poleas'},
+  {id:5,name:'Suelos Técnicos',icon:'🟫',short:'Suelos',sub:'Caucho y césped artificial. Precio por metro cuadrado.'}
+];
+
+const NI=new Set([168,349,230]);
+const P=[
+  // 200 — Accesorios Fijos (extracted from cat 13 and cat 9)
+  {id:30,name:'Soporte Seguridad Rack',price:173,cat:200},{id:29,name:'Soporte Barra en Rack (par)',price:40,cat:200},{id:93,name:'Doble Polea Plana regulable',price:1200,cat:200},{id:94,name:'Multipolea a Discos',price:1200,cat:200},{id:92,name:'Multipolea a Placas',price:1300,cat:200},{id:32,name:'Soporte Landmine',price:79,cat:200},{id:28,name:'Soporte Cuerda Batalla',price:15,cat:200},{id:36,name:'Par Brazos Press',price:288,cat:200},{id:34,name:'Soporte para Piernas',price:55,cat:200},{id:33,name:'Soporte Fondos Paralela',price:50,cat:200},
+  // 13 — Accesorios Estructura
+  {id:162,name:'Accesorio Fondos y Abdominal',price:250,cat:13},{id:43,name:'Acople Cuerda de Trepa',price:700,cat:13},{id:42,name:'Acople Elevaciones Laterales',price:230,cat:13},{id:45,name:'Acople Polea',price:35,cat:13},{id:41,name:'Acople Sentadillas',price:390,cat:13},{id:39,name:'Acople de Banco',price:250,cat:13},{id:40,name:'Bandeja Salto Pliométrica',price:250,cat:13},{id:244,name:'Columna Isoinercial',price:653,cat:13},{id:46,name:'Cronómetro de Pared',price:132,cat:13},{id:31,name:'Diana Wall Ball',price:70,cat:13},{id:245,name:'Plataforma Isoinercial',price:653,cat:13},{id:35,name:'Polea Retráctil',price:80,cat:13},{id:37,name:'Polea Cuerda sin Fin',price:450,cat:13},{id:246,name:'Rampa de Acceso',price:124,cat:13},{id:235,name:'Skierg con Acople Estructura',price:620,cat:13},{id:165,name:'Soporte Cuadriceps/Femoral',price:207,cat:13},{id:38,name:'Soporte Asiento Cuadriceps',price:350,cat:13},{id:44,name:'Cilindro Deslizamiento',price:350,cat:13},
+  // 9 — Bancos
+  {id:90,name:'Banco Femoral a Discos',price:900,cat:9},{id:89,name:'Banco Regulable',price:372,cat:9},{id:88,name:'Banco Regulable con Declinación',price:400,cat:9},{id:91,name:'Banco Sissy',price:320,cat:9},{id:237,name:'Multipower Multifunción',price:909,cat:9},{id:168,name:'Máquina Femoral/Cuadriceps',price:1479,cat:9},
+  // 12 — Cardio
+  {id:48,name:'Air Bike',price:800,cat:12},{id:47,name:'Bici Spin Magnética',price:530,cat:12},{id:49,name:'Bici Spin con Display',price:600,cat:12},{id:52,name:'Cinta Curva Profesional',price:2066,cat:12},{id:254,name:'Cinta de correr R4603',price:554,cat:12},{id:173,name:'Máquina Melé',price:4959,cat:12},{id:50,name:'Remo Cardio por Aire',price:900,cat:12},{id:53,name:'Skierg',price:900,cat:12},{id:51,name:'Step',price:1200,cat:12},
+  // 100 — Mancuernas
+  {id:'m-225',name:'Mancuerna Hex Goma',w:'2 kg',price:9.91,cat:100,t:76},{id:'m-226',name:'Mancuerna Hex Goma',w:'4 kg',price:19.83,cat:100,t:76},{id:'m-216',name:'Mancuerna Hex Goma',w:'5 kg',price:24.79,cat:100,t:76},{id:'m-227',name:'Mancuerna Hex Goma',w:'6 kg',price:29.75,cat:100,t:76},{id:'m-228',name:'Mancuerna Hex Goma',w:'8 kg',price:39.66,cat:100,t:76},{id:'m-213',name:'Mancuerna Hex Goma',w:'10 kg',price:49.58,cat:100,t:76},{id:'m-218',name:'Mancuerna Hex Goma',w:'12,5 kg',price:61.98,cat:100,t:76},{id:'m-214',name:'Mancuerna Hex Goma',w:'15 kg',price:74.38,cat:100,t:76},{id:'m-219',name:'Mancuerna Hex Goma',w:'17,5 kg',price:86.77,cat:100,t:76},{id:'m-215',name:'Mancuerna Hex Goma',w:'20 kg',price:99.17,cat:100,t:76},{id:'m-301',name:'Mancuerna Hex Goma',w:'25 kg',price:125,cat:100,t:76},{id:'m-332',name:'Mancuerna Hex Goma',w:'30 kg',price:150,cat:100,t:76},{id:'m-333',name:'Mancuerna Hex Goma',w:'37,5 kg',price:187.5,cat:100,t:76},{id:'m-339',name:'Mancuerna Hex Goma',w:'40 kg',price:200,cat:100,t:76},
+  {id:'m-rack',name:'Rack Mancuernas Studio',price:174,cat:100,t:230},
+  // 101 — Kettlebells (solo goma)
+  {id:'k-242',name:'Kettlebell Goma',w:'2 kg',price:8.26,cat:101,t:73},{id:'k-243',name:'Kettlebell Goma',w:'4 kg',price:16.52,cat:101,t:73},{id:'k-244',name:'Kettlebell Goma',w:'6 kg',price:24.79,cat:101,t:73},{id:'k-310',name:'Kettlebell Goma',w:'8 kg',price:33.04,cat:101,t:73},{id:'k-245',name:'Kettlebell Goma',w:'10 kg',price:41.32,cat:101,t:73},{id:'k-270',name:'Kettlebell Goma',w:'12 kg',price:49.56,cat:101,t:73},{id:'k-246',name:'Kettlebell Goma',w:'14 kg',price:57.85,cat:101,t:73},{id:'k-247',name:'Kettlebell Goma',w:'16 kg',price:66.11,cat:101,t:73},{id:'k-248',name:'Kettlebell Goma',w:'18 kg',price:74.38,cat:101,t:73},{id:'k-249',name:'Kettlebell Goma',w:'20 kg',price:82.64,cat:101,t:73},{id:'k-250',name:'Kettlebell Goma',w:'24 kg',price:99.17,cat:101,t:73},{id:'k-466',name:'Kettlebell Goma',w:'26 kg',price:105,cat:101,t:73},{id:'k-251',name:'Kettlebell Goma',w:'28 kg',price:115.7,cat:101,t:73},{id:'k-252',name:'Kettlebell Goma',w:'30 kg',price:123.96,cat:101,t:73},
+  // 102 — Discos
+  {id:'d-156',name:'Disco TPU',w:'2 kg',price:9.09,cat:102,t:141},{id:'d-157',name:'Disco TPU',w:'8 kg',price:36.36,cat:102,t:141},{id:'d-158',name:'Disco TPU',w:'10 kg',price:45.45,cat:102,t:141},{id:'d-159',name:'Disco TPU',w:'15 kg',price:68.18,cat:102,t:141},{id:'d-160',name:'Disco TPU',w:'20 kg',price:90.9,cat:102,t:141},
+  {id:'d-212',name:'Disco Agarre Olímpico',w:'2,5 kg',price:8.26,cat:102,t:145},{id:'d-211',name:'Disco Agarre Olímpico',w:'5 kg',price:16.52,cat:102,t:145},{id:'d-168',name:'Disco Agarre Olímpico',w:'10 kg',price:33.05,cat:102,t:145},{id:'d-169',name:'Disco Agarre Olímpico',w:'15 kg',price:49.58,cat:102,t:145},{id:'d-210',name:'Disco Agarre Olímpico',w:'20 kg',price:66.11,cat:102,t:145},{id:'d-302',name:'Disco Agarre Olímpico',w:'25 kg',price:82.6,cat:102,t:145},
+  {id:'d-308',name:'Disco Bumper',w:'1,25 kg',price:6.19,cat:102,t:149},{id:'d-309',name:'Disco Bumper',w:'2,5 kg',price:12.39,cat:102,t:149},{id:'d-255',name:'Disco Bumper',w:'5 kg',price:24.79,cat:102,t:149},{id:'d-253',name:'Disco Bumper',w:'10 kg',price:49.58,cat:102,t:149},{id:'d-256',name:'Disco Bumper',w:'15 kg',price:74.38,cat:102,t:149},{id:'d-254',name:'Disco Bumper',w:'20 kg',price:99.17,cat:102,t:149},{id:'d-257',name:'Disco Bumper',w:'25 kg',price:123.96,cat:102,t:149},
+  {id:'d-239',name:'Disco Body Pump',w:'1,25 kg',price:5,cat:102,t:159},{id:'d-240',name:'Disco Body Pump',w:'2,5 kg',price:10,cat:102,t:160},{id:'d-241',name:'Disco Body Pump',w:'5 kg',price:20,cat:102,t:161},
+  // 10 — Barras (Olímpicas primero, topes al final)
+  {id:'bo-195',name:'Barra Olímpica',w:'1,20 m',price:70,cat:10,t:80},{id:'bo-196',name:'Barra Olímpica',w:'1,50 m',price:90,cat:10,t:80},{id:'bo-197',name:'Barra Olímpica',w:'1,80 m',price:124,cat:10,t:80},{id:'bo-463',name:'Barra Olímpica',w:'2,00 m',price:125,cat:10,t:80},{id:'bo-198',name:'Barra Olímpica',w:'2,20 m',price:140,cat:10,t:80},{id:84,name:'Barra Hexagonal',price:180,cat:10},{id:83,name:'Barra Romana',price:160,cat:10},{id:82,name:'Barra Zeta 1,20 m',price:150,cat:10},{id:86,name:'Barra en W (Tríceps)',price:70,cat:10},{id:87,name:'Barra de Granjero (Par)',price:150,cat:10},{id:85,name:'Barra Especial Sentadillas',price:190,cat:10},{id:158,name:'Barra Body Pump 1,40 m',price:21,cat:10},{id:348,name:'Barra Multiagarre 2,20 m',price:170,cat:10},{id:349,name:'Barra Terracota 2,20 m',price:190,cat:10},{id:75,name:'Protector Cervical',price:12,cat:10},{id:78,name:'Topes Barra Olímpica (par)',price:8,cat:10},{id:79,name:'Topes Barra Body Pump (par)',price:5,cat:10},
+  // 11 — Material Funcional (con variantes de peso)
+  {id:65,name:'Aros de Pilates',price:14,cat:11},{id:69,name:'Cajón Pliométrico',price:120,cat:11},{id:67,name:'Chaleco Lastrado',price:132,cat:11},{id:66,name:'Colchoneta Lumbar',price:20,cat:11},{id:58,name:'Colchoneta Ejercicios',price:8,cat:11},{id:63,name:'Comba Rápida',price:8,cat:11},{id:64,name:'Conos Señalización',price:7,cat:11},
+  {id:'cb-229',name:'Cuerda de Batalla',w:'9 m',price:40.50,cat:11,t:54},{id:'cb-204',name:'Cuerda de Batalla',w:'15 m',price:78.51,cat:11,t:54},
+  {id:55,name:'Cuerda de Trepa 5 m',price:41,cat:11},{id:59,name:'Fitball',price:15,cat:11},{id:131,name:'Gomas Resistencia (pack 5)',price:45,cat:11},{id:60,name:'Picas Entrenamiento (uni.)',price:8,cat:11},{id:72,name:'Pizarra Táctica',price:25,cat:11},{id:208,name:'Plyobox 4 cajones',price:145,cat:11},{id:155,name:'Roller Foam',price:14,cat:11},{id:70,name:'Rueda Entrenamiento',price:800,cat:11},
+  {id:'sb-230',name:'Saco Búlgaro',w:'5 kg',price:26.44,cat:11,t:68},{id:'sb-185',name:'Saco Búlgaro',w:'8 kg',price:28.92,cat:11,t:68},{id:'sb-184',name:'Saco Búlgaro',w:'10 kg',price:30.57,cat:11,t:68},{id:'sb-186',name:'Saco Búlgaro',w:'12 kg',price:29.75,cat:11,t:68},
+  {id:'sl-187',name:'Saco Lastrado',w:'8 kg',price:44.62,cat:11,t:57},{id:'sl-188',name:'Saco Lastrado',w:'10 kg',price:47.93,cat:11,t:57},{id:'sl-189',name:'Saco Lastrado',w:'15 kg',price:52.89,cat:11,t:57},{id:'sl-231',name:'Saco Lastrado',w:'20 kg',price:57.02,cat:11,t:57},{id:'sl-232',name:'Saco Lastrado',w:'25 kg',price:61.16,cat:11,t:57},
+  {id:226,name:'Saco de Boxeo',price:154,cat:11},{id:227,name:'Uppercut Boxing Bag',price:120,cat:11},{id:61,name:'TRX',price:34,cat:11},{id:71,name:'Trineo de Arrastre',price:107,cat:11},
+  {id:'wb-311',name:'Wall Ball',w:'2 kg',price:41.32,cat:11,t:126},{id:'wb-182',name:'Wall Ball',w:'3 kg',price:32.23,cat:11,t:126},{id:'wb-312',name:'Wall Ball',w:'4 kg',price:41.32,cat:11,t:126},{id:'wb-178',name:'Wall Ball',w:'5 kg',price:37.10,cat:11,t:126},{id:'wb-313',name:'Wall Ball',w:'6 kg',price:41.32,cat:11,t:126},{id:'wb-179',name:'Wall Ball',w:'7 kg',price:42.97,cat:11,t:126},{id:'wb-314',name:'Wall Ball',w:'8 kg',price:41.32,cat:11,t:126},{id:'wb-180',name:'Wall Ball',w:'9 kg',price:49.58,cat:11,t:126},{id:'wb-181',name:'Wall Ball',w:'10 kg',price:57.85,cat:11,t:126},
+  {id:'smb-306',name:'Slam Ball',w:'10 kg',price:49.00,cat:11,t:207},{id:'smb-337',name:'Slam Ball',w:'15 kg',price:60.00,cat:11,t:207},{id:'smb-336',name:'Slam Ball',w:'20 kg',price:78.00,cat:11,t:207},
+  // 8 — Agarres
+  {id:101,name:'Barra Bíceps en V',price:35,cat:8},{id:98,name:'Dominadas Corta Paralelo',price:45,cat:8},{id:99,name:'Dominadas Larga Paralelo',price:55,cat:8},{id:100,name:'Barra Recta',price:35,cat:8},{id:106,name:'Agarre de Cuerda',price:9,cat:8},{id:107,name:'Agarre de Jalón',price:50,cat:8},{id:103,name:'Agarre Mano Cerrado (uni.)',price:20,cat:8},{id:105,name:'Agarre Remo en V',price:35,cat:8},{id:104,name:'Agarre V Maneral Paralelo',price:37,cat:8},{id:102,name:'Agarre V Tríceps',price:35,cat:8},{id:108,name:'Multiagarre',price:210,cat:8},
+  // 5 — Suelos
+  {id:95,name:'Suelo Caucho 1×1 m',price:25,cat:5},{id:6,name:'Suelo Césped 35 mm',price:14,cat:5}
+];
+
+// Steps
+const STEPS=[{type:'model',label:'Modelo'},{type:'color',label:'Color'},...CATS.map(c=>({type:'cat',catId:c.id,label:c.short})),{type:'transport',label:'Transporte'},{type:'comments',label:'Comentarios'},{type:'summary',label:'Resumen'}];
+const TOTAL_STEPS=STEPS.length;
+
+let cur=0,selModel=null,selColor=null,cart={},showIVA=false;
+let tCP='',tKm=null,tCost=0,wantT=false,comments='';
+let leadName='',leadPhone='',leadEmail='';
+
+// Province names for CP lookup
+const PROV_NAME={'01':'Álava','02':'Albacete','03':'Alicante','04':'Almería','05':'Ávila','06':'Badajoz','07':'Baleares','08':'Barcelona','09':'Burgos','10':'Cáceres','11':'Cádiz','12':'Castellón','13':'Ciudad Real','14':'Córdoba','15':'A Coruña','16':'Cuenca','17':'Girona','18':'Granada','19':'Guadalajara','20':'Guipúzcoa','21':'Huelva','22':'Huesca','23':'Jaén','24':'León','25':'Lleida','26':'La Rioja','27':'Lugo','28':'Madrid','29':'Málaga','30':'Murcia','31':'Navarra','32':'Ourense','33':'Asturias','34':'Palencia','35':'Las Palmas','36':'Pontevedra','37':'Salamanca','38':'S.C. Tenerife','39':'Cantabria','40':'Segovia','41':'Sevilla','42':'Soria','43':'Tarragona','44':'Teruel','45':'Toledo','46':'Valencia','47':'Valladolid','48':'Vizcaya','49':'Zamora','50':'Zaragoza','51':'Ceuta','52':'Melilla'};
+const ORI={lat:39.587,lng:-0.305};
+const PRV={'01':[42.85,-2.67],'02':[38.99,-1.86],'03':[38.35,-0.48],'04':[36.84,-2.46],'05':[40.66,-4.70],'06':[38.88,-6.97],'07':[39.57,2.65],'08':[41.39,2.17],'09':[42.34,-3.70],'10':[39.47,-6.37],'11':[36.53,-6.29],'12':[39.99,-0.03],'13':[38.99,-3.93],'14':[37.88,-4.78],'15':[43.37,-8.40],'16':[40.07,-2.13],'17':[41.98,2.82],'18':[37.18,-3.60],'19':[40.63,-3.17],'20':[43.32,-1.98],'21':[37.26,-6.95],'22':[42.14,-0.41],'23':[37.77,-3.79],'24':[42.60,-5.57],'25':[41.62,0.63],'26':[42.47,-2.44],'27':[43.01,-7.56],'28':[40.42,-3.70],'29':[36.72,-4.42],'30':[37.98,-1.13],'31':[42.82,-1.64],'32':[42.34,-7.86],'33':[43.36,-5.85],'34':[42.01,-4.53],'35':[28.10,-15.42],'36':[42.43,-8.65],'37':[40.97,-5.66],'38':[28.47,-16.25],'39':[43.46,-3.80],'40':[40.95,-4.12],'41':[37.39,-5.98],'42':[41.76,-2.47],'43':[41.12,1.25],'44':[40.34,-1.11],'45':[39.86,-4.02],'46':[39.47,-0.38],'47':[41.65,-4.72],'48':[43.26,-2.93],'49':[41.50,-5.75],'50':[41.65,-0.88],'51':[35.89,-5.32],'52':[35.29,-2.94]};
+function hav(a,b,c,d){const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;const z=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return R*2*Math.atan2(Math.sqrt(z),Math.sqrt(1-z))}
+
+function isIsland(cp){const p=cp.substring(0,2);return['35','38','51','52'].includes(p)}
+function fmt(n){return n.toLocaleString('es-ES')}
+function img(p){const tid=p.t||p.id;if(NI.has(tid))return'<div class="athumb-ph">📦</div>';return`<img class="athumb" src="imgs/acc-${typeof p.id==='string'?p.t:p.id}.webp" alt="" loading="lazy">`}
+function cc(cid){return Object.entries(cart).filter(([pid])=>P.find(x=>String(x.id)===String(pid))?.cat===cid).reduce((s,[,q])=>s+q,0)}
+function getT(){const m=MODELS.find(x=>x.id===selModel);return(m?m.price:0)+(selColor?CC:0)+Object.entries(cart).reduce((s,[pid,q])=>{const p=P.find(x=>String(x.id)===String(pid));return s+(p?p.price*q:0)},0)+(wantT?tCost:0)}
+
+function goTo(i){cur=i;render();window.scrollTo(0,0)}
+function next(){if(cur<TOTAL_STEPS-1){cur++;render();window.scrollTo(0,0)}}
+function prev(){if(cur>0){cur--;render();window.scrollTo(0,0)}}
+function nxLbl(){return cur>=TOTAL_STEPS-2?'Ver resumen →':`${STEPS[cur+1].label} →`}
+
+function renderProgress(){
+  document.getElementById('progress').innerHTML=STEPS.map((_,i)=>`<div class="prog-seg ${i<cur?'done':i===cur?'active':''}"></div>`).join('');
+  document.getElementById('step-label').innerHTML=`<strong>Paso ${cur+1} de ${TOTAL_STEPS}: ${STEPS[cur].label}</strong><span style="font-size:11px;color:var(--border)">v1.5</span>`;
+}
+
+function navTop(){return`<div class="nav nav-top"><button class="btn btn-outline btn-sm" onclick="prev()" ${cur===0?'disabled':''}>← Anterior</button><button class="btn btn-primary btn-sm" onclick="next()">${nxLbl()}</button></div>`}
+function navBot(extra){return`<div class="nav nav-bot">${cur>0?'<button class="btn btn-outline btn-lg" onclick="prev()">← Anterior</button>':'<div></div>'}${extra||''}<button class="btn btn-primary btn-lg" onclick="next()">${nxLbl()}</button></div>`}
+
+function renderPanel(){
+  const s=STEPS[cur];let h='<div class="panel visible">';
+
+  if(s.type==='model'){
+    h+=`<h1 class="title">Elige tu contenedor</h1><p class="sub">Contenedor vacío con puertas. El equipamiento se configura en los siguientes pasos.</p>`;
+    h+=navTop();
+    h+=`<div class="models">`;
+    for(const m of MODELS)h+=`<div class="mcard ${selModel===m.id?'sel':''}" onclick="selModel='${m.id}';render()"><img src="${m.img}" alt="${m.name}"><div class="mcard-body"><div class="mcard-name">${m.name}</div><div class="mcard-price">${fmt(m.price)} € <small>sin IVA</small></div><div class="mcard-specs"><div class="mcard-spec"><div class="val">${m.users}</div><div class="lbl">Usuarios</div></div><div class="mcard-spec"><div class="val">${m.size.split('×')[0].trim()} m</div><div class="lbl">Ancho</div></div><div class="mcard-spec"><div class="val">${m.size.split('×')[1].trim()} m</div><div class="lbl">Largo</div></div><div class="mcard-spec"><div class="val">${m.size.split('×')[2].replace(' m','').trim()} m</div><div class="lbl">Alto</div></div><div class="mcard-spec hl"><div class="val">${m.m2} m²</div><div class="lbl">Superficie</div></div><div class="mcard-spec hl"><div class="val">${m.m3} m³</div><div class="lbl">Volumen</div></div></div></div></div>`;
+    h+=`</div>`;
+    h+=`<div class="nav nav-bot"><div></div><button class="btn btn-primary btn-lg" ${selModel?'':'disabled'} onclick="next()">Siguiente: Color →</button></div>`;
+
+  }else if(s.type==='color'){
+    h+=`<h1 class="title">Elige el color</h1><p class="sub">Pintura interior + exterior = <strong>900 € suplemento</strong>. Mismo color.</p>`;
+    h+=navTop();
+    h+=`<div class="colors">`;
+    for(const c of COLORS)h+=`<div class="cswatch ${selColor===c.h?'sel':''}" onclick="selColor='${c.h}';render()"><div class="cswatch-block" style="background:${c.h}${c.h==='#F1F0EA'?';border-bottom:1px solid #ccc':''}"></div><div class="cswatch-name">${c.n}</div></div>`;
+    h+=`</div>`;
+    h+=`<div class="nav nav-bot"><button class="btn btn-outline btn-lg" onclick="prev()">← Anterior</button><button class="btn btn-primary btn-lg" ${selColor?'':'disabled'} onclick="next()">${nxLbl()}</button></div>`;
+
+  }else if(s.type==='cat'){
+    const cat=CATS.find(c=>c.id===s.catId);
+    const prods=P.filter(p=>p.cat===s.catId);
+    const cnt=cc(s.catId);
+    h+=`<h1 class="title">${cat.icon} ${cat.name}${cnt?`<span class="section-badge">${cnt}</span>`:''}</h1><p class="sub">${cat.sub}</p>`;
+    h+=navTop();
+
+    if([10,11,100,101,102].includes(s.catId)){
+      const groups={};for(const p of prods){const k=p.t||p.id;if(!groups[k])groups[k]=[];groups[k].push(p)}
+      for(const[tmpl,items]of Object.entries(groups)){
+        h+=`<div class="vgroup"><div class="vgroup-title"><img src="imgs/acc-${tmpl}.webp" alt="" onerror="this.style.display='none'"> ${items[0].name}</div><div class="agrid">`;
+        for(const p of items){const q=cart[p.id]||0;h+=`<div class="aitem ${q>0?'sel':''}"><div class="abody"><div class="aname">${p.w||p.name}</div><div class="aprice">${fmt(Math.round(p.price*100)/100)} €</div></div><div class="aqty"><button onclick="chg('${p.id}',-1)" ${q===0?'disabled':''}>−</button><span class="qv">${q}</span><button onclick="chg('${p.id}',1)">+</button></div></div>`}
+        h+=`</div></div>`;
+      }
+    }else{
+      h+=`<div class="agrid">`;
+      for(const p of prods){const q=cart[p.id]||0;h+=`<div class="aitem ${q>0?'sel':''}">${img(p)}<div class="abody"><div class="aname">${p.name}</div><div class="aprice">${fmt(Math.round(p.price*100)/100)} €</div></div><div class="aqty"><button onclick="chg('${p.id}',-1)" ${q===0?'disabled':''}>−</button><span class="qv">${q}</span><button onclick="chg('${p.id}',1)">+</button></div></div>`}
+      h+=`</div>`;
+    }
+    h+=navBot('<button class="btn-ghost" onclick="next()">Saltar</button>');
+
+  }else if(s.type==='transport'){
+    h+=`<h1 class="title">🚚 Transporte</h1><p class="sub">Código postal de destino</p>`;
+    h+=navTop();
+    h+=`<div class="cp-wrap"><input class="cp-input" id="cpI" type="text" maxlength="5" inputmode="numeric" placeholder="00000" value="${tCP}">`;
+    if(tCP.length===5&&isIsland(tCP)){const pn=PROV_NAME[tCP.substring(0,2)]||'';h+=`<div class="cp-result"><div style="font-size:16px;color:var(--text);font-weight:600;margin-bottom:4px">${pn}</div><div style="margin-top:12px;padding:16px;background:var(--light-2);border-radius:var(--radius);font-size:15px;color:var(--text);text-align:center"><strong>Para este destino, consultar con Box Cube Gym</strong><br><span style="font-size:13px;color:var(--muted)">📞 604 98 90 88 · info@boxcubegym.com</span></div></div>`}
+    else if(tKm!==null){const pn=PROV_NAME[tCP.substring(0,2)]||'';h+=`<div class="cp-result"><div style="font-size:16px;color:var(--text);font-weight:600;margin-bottom:4px">${pn}</div><div class="cp-price">${fmt(tCost)} €</div><div class="cp-km">${fmt(tKm)} km desde Valencia</div></div>`}
+    else if(tCP.length===5)h+=`<p style="margin-top:12px;color:#c62828;font-size:14px">CP no reconocido</p>`;
+    h+=`</div>`;
+    h+=navBot('<button class="btn-ghost" onclick="wantT=false;tCost=0;next()">Sin transporte</button>');
+
+  }else if(s.type==='comments'){
+    h+=`<h1 class="title">💬 Comentarios</h1><p class="sub">¿Necesitas algo más? Escribe aquí lo que quieras añadir a tu presupuesto.</p>`;
+    h+=navTop();
+    h+=`<textarea class="comments-box" id="cmtI" placeholder="Ej: Necesitaría también instalación eléctrica, toldo lateral, placas solares…">${comments}</textarea>`;
+    h+=navBot();
+
+  }else if(s.type==='summary'){
+    const m=MODELS.find(x=>x.id===selModel);
+    if(!m){h+='<p>Selecciona un modelo primero</p></div>';document.getElementById('panels').innerHTML=h;return}
+    const color=COLORS.find(c=>c.h===selColor);
+    const mul=showIVA?1.21:1;
+    h+=`<h1 class="title">Tu presupuesto</h1><p class="sub">Resumen de tu configuración</p>`;
+    h+=`<div class="iva-row"><span>Sin IVA</span><div class="tog ${showIVA?'on':''}" onclick="showIVA=!showIVA;render()"></div><span>Con IVA (21%)</span></div>`;
+    h+=`<div class="sbox">`;
+    h+=`<div class="ssec"><div class="ssec-t">Contenedor</div>${sl('Modelo '+m.name+' — '+m.size,m.price*mul)}</div>`;
+    if(color)h+=`<div class="ssec"><div class="ssec-t">Pintura</div>${sl('<span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:'+color.h+';vertical-align:middle;margin-right:6px;border:1px solid #ccc"></span>'+color.n,CC*mul)}</div>`;
+    for(const cat of CATS){
+      const items=Object.entries(cart).filter(([pid])=>P.find(x=>String(x.id)===String(pid))?.cat===cat.id);
+      if(!items.length)continue;
+      h+=`<div class="ssec"><div class="ssec-t">${cat.icon} ${cat.name}</div>`;
+      for(const[pid,qty]of items){const p=P.find(x=>String(x.id)===String(pid));if(!p)continue;const lbl=p.w?`${p.name} ${p.w}${qty>1?' ×'+qty:''}`:qty>1?`${p.name} ×${qty}`:p.name;h+=sl(lbl,p.price*qty*mul)}
+      h+=`</div>`;
+    }
+    if(wantT&&tCost>0)h+=`<div class="ssec"><div class="ssec-t">🚚 Transporte</div>${sl('CP '+tCP+' — '+fmt(tKm)+' km',tCost*mul)}</div>`;
+    h+=`<div class="sline total"><span class="sl">TOTAL ${showIVA?'(IVA incl.)':'(sin IVA)'}</span><span class="sv">${fmt(Math.round(getT()*mul))} €</span></div></div>`;
+    if(comments.trim())h+=`<div style="margin-top:16px;padding:16px;background:#fff;border:1px solid var(--border);border-radius:var(--radius)"><p style="font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px">Comentarios del cliente</p><p style="font-size:14px">${comments.replace(/</g,'&lt;')}</p></div>`;
+    h+=`<p style="margin-top:14px;color:var(--muted);font-size:14px"><strong>Plazo de entrega:</strong> varía según configuración. Contactaremos para confirmarlo.</p>`;
+    h+=`<div class="nav nav-bot"><button class="btn btn-outline btn-lg" onclick="prev()">← Modificar</button><button class="btn btn-dark btn-lg" onclick="generatePDF()">📄 Descargar PDF</button><button class="btn btn-primary btn-lg" onclick="sendToOdoo()">Enviar presupuesto →</button></div>`;
+  }
+  h+=`</div>`;
+  document.getElementById('panels').innerHTML=h;
+
+  // Bind CP input without re-render
+  const cpEl=document.getElementById('cpI');
+  if(cpEl){
+    cpEl.addEventListener('input',function(){
+      tCP=this.value.replace(/\D/g,'');
+      if(tCP.length===5){
+        if(isIsland(tCP)){tKm=null;tCost=0;wantT=false}
+        else{const coords=PRV[tCP.substring(0,2)];
+        if(coords){tKm=Math.round(hav(ORI.lat,ORI.lng,coords[0],coords[1])*1.3);tCost=300+tKm;wantT=true}
+        else{tKm=null;tCost=0;wantT=false}}
+      }else{tKm=null;tCost=0;wantT=false}
+      const wrap=this.closest('.cp-wrap');
+      let res=wrap.querySelector('.cp-result')||wrap.querySelector('.cp-err');
+      if(res)res.remove();
+      if(tCP.length===5&&isIsland(tCP)){const pn=PROV_NAME[tCP.substring(0,2)]||'';const d=document.createElement('div');d.className='cp-result';d.innerHTML=`<div style="font-size:16px;color:var(--text);font-weight:600;margin-bottom:4px">${pn}</div><div style="margin-top:12px;padding:16px;background:var(--light-2);border-radius:var(--radius);font-size:15px;color:var(--text);text-align:center"><strong>Para este destino, consultar con Box Cube Gym</strong><br><span style="font-size:13px;color:var(--muted)">📞 604 98 90 88 · info@boxcubegym.com</span></div>`;wrap.appendChild(d)}
+      else if(tKm!==null){const pn=PROV_NAME[tCP.substring(0,2)]||'';const d=document.createElement('div');d.className='cp-result';d.innerHTML=`<div style="font-size:16px;color:var(--text);font-weight:600;margin-bottom:4px">${pn}</div><div class="cp-price">${fmt(tCost)} €</div><div class="cp-km">${fmt(tKm)} km desde Valencia</div>`;wrap.appendChild(d)}
+      else if(tCP.length===5){const d=document.createElement('p');d.className='cp-err';d.style.cssText='margin-top:12px;color:#c62828;font-size:14px';d.textContent='CP no reconocido';wrap.appendChild(d)}
+      updateBar();
+    });
+    cpEl.focus();
+    cpEl.setSelectionRange(tCP.length,tCP.length);
+  }
+  // Bind comments
+  const cmtEl=document.getElementById('cmtI');
+  if(cmtEl)cmtEl.addEventListener('input',function(){comments=this.value});
+}
+
+function sl(lbl,val){return`<div class="sline"><span class="sl">${lbl}</span><span class="sv">${fmt(Math.round(val))} €</span></div>`}
+function chg(pid,d){const k=String(pid);const nv=Math.max(0,(cart[k]||0)+d);if(nv===0)delete cart[k];else cart[k]=nv;render()}
+
+function updateBar(){
+  const bar=document.getElementById('fbar');
+  const n=Object.values(cart).reduce((s,q)=>s+q,0);
+  const t=getT();
+  if(cur>=1&&selModel){
+    bar.classList.remove('hidden');
+    document.getElementById('f-items').textContent=`${n} accesorio${n!==1?'s':''}`;
+    document.getElementById('f-price').textContent=` ${fmt(Math.round(t))} €`;
+  }else bar.classList.add('hidden');
+}
+
+function sendToOdoo(){
+  // In production: POST to Odoo JSON-RPC to create a crm.lead with tag "Tarificador Web"
+  // and attach the full configuration as a note
+  const ref='BCG-'+Date.now().toString(36).toUpperCase();
+  document.getElementById('conf-ref').textContent=ref;
+  document.getElementById('confirm').classList.remove('hidden');
+}
+
+async function generatePDF(){
+  const m=MODELS.find(x=>x.id===selModel);if(!m)return;
+
+  // Pre-load accessory images as base64 via canvas
+  if(!window._accImgCache)window._accImgCache={};
+  const needed=[];
+  for(const[pid]of Object.entries(cart)){
+    const p=P.find(x=>String(x.id)===String(pid));if(!p)continue;
+    const imgKey=typeof p.id==='string'?p.t:p.id;
+    if(!window._accImgCache[imgKey]&&!NI.has(imgKey)&&!needed.includes(imgKey))needed.push(imgKey);
+  }
+  if(needed.length>0){
+    await Promise.all(needed.map(k=>new Promise(res=>{
+      const im=new Image();im.crossOrigin='anonymous';
+      im.onload=function(){
+        try{const c=document.createElement('canvas');c.width=80;c.height=80;
+        const ctx=c.getContext('2d');
+        const s=Math.min(im.width,im.height);const sx=(im.width-s)/2,sy=(im.height-s)/2;
+        ctx.drawImage(im,sx,sy,s,s,0,0,80,80);
+        window._accImgCache[k]=c.toDataURL('image/jpeg',0.6)}catch(e){}res()};
+      im.onerror=function(){res()};
+      im.src='imgs/acc-'+k+'.webp';
+    })));
+  }
+  const color=COLORS.find(c=>c.h===selColor);
+  const ref='BCG-'+Date.now().toString(36).toUpperCase();
+  const now=new Date();
+  const fechaHora=now.toLocaleDateString('es-ES')+' '+now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+  const validez=new Date(now.getTime()+5*86400000).toLocaleDateString('es-ES');
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF('p','mm','a4');
+  const W=210,H=297,mg=18,R=W-mg,cw=R-mg;
+  let y=0,pageNum=1;
+  const OR=[255,107,0],BK=[30,30,30],DK=[60,60,60],LT=[150,150,150],BG=[250,248,245],WH=[255,255,255];
+
+  // Format: 17.355,00
+  function f2(n){const parts=n.toFixed(2).split('.');const int=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return int+','+parts[1]}
+  function fE(n){return f2(n)+' EUR'}
+
+  function addFooter(){
+    doc.setFillColor(...OR);doc.rect(0,H-4,W,4,'F');
+    doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...LT);
+    doc.text('Box Cube Gym | Grupo Contact Fitness S.L. | CIF B98145063 | Ctra. Puebla de Farnals a El Puig, s/n, Nave 1 | 46540 El Puig (Valencia)',W/2,H-8,{align:'center'});
+    doc.text('Pag. '+pageNum,R,H-8,{align:'right'});
+  }
+  function pg(){if(y>260){addFooter();doc.addPage();pageNum++;y=16;return true}return false}
+
+  // ═══ HEADER ═══
+  doc.setFillColor(...OR);doc.rect(0,0,W,3,'F');
+  try{doc.addImage(PDF_LOGO,'JPEG',mg,8,28,28)}catch(e){}
+  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(...BK);
+  doc.text('BOX',mg+33,20);doc.setTextColor(...OR);doc.text('CUBE',mg+52,20);doc.setTextColor(...BK);doc.text('GYM',mg+73,20);
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...LT);
+  doc.text('www.boxcubegym.com',mg+33,26);
+  doc.setFontSize(8);doc.text(ref,R,16,{align:'right'});
+  doc.text(fechaHora,R,21,{align:'right'});
+  y=40;
+
+  // ═══ TITLE ═══
+  doc.setFillColor(...BG);doc.rect(0,y-6,W,20,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(22);doc.setTextColor(...BK);
+  doc.text('PRESUPUESTO VIA WEB',W/2,y+2,{align:'center'});
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...LT);
+  doc.text('Documento orientativo - No vinculante - Validez: '+validez,W/2,y+9,{align:'center'});
+  y+=20;
+
+  // ═══ CLIENT + MODEL ═══
+  const colL=mg,colR=mg+cw/2+4;
+  doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...OR);
+  doc.text('DATOS DEL CLIENTE',colL,y);
+  doc.setDrawColor(...OR);doc.setLineWidth(0.4);doc.line(colL,y+1,colL+cw/2-2,y+1);
+  let yc=y+6;
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...DK);
+  if(leadName){doc.text(leadName,colL,yc);yc+=5}
+  if(leadPhone){doc.setTextColor(...LT);doc.text('Tel:',colL,yc);doc.setTextColor(...DK);doc.text(leadPhone,colL+10,yc);yc+=5}
+  if(leadEmail){doc.setTextColor(...LT);doc.text('Email:',colL,yc);doc.setTextColor(...DK);doc.text(leadEmail,colL+14,yc);yc+=5}
+
+  doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...OR);
+  doc.text('MODELO SELECCIONADO',colR,y);
+  doc.setDrawColor(...OR);doc.setLineWidth(0.4);doc.line(colR,y+1,R,y+1);
+  try{doc.addImage(PDF_MODELS[m.id],'JPEG',colR,y+4,40,30)}catch(e){}
+  doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...BK);
+  doc.text(m.name.toUpperCase(),colR+44,y+12);
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...LT);
+  doc.text(m.size,colR+44,y+18);doc.text(m.users+' usuarios',colR+44,y+23);
+  doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...OR);
+  doc.text(fE(m.price),colR+44,y+30);
+  y=Math.max(yc,y+36)+6;
+
+  // ═══ TABLE ═══
+  const cCon=mg+2,cPu=R-62,cUd=R-38,cTot=R-3;
+  let rowIdx=0;
+
+  function tHead(){
+    pg();
+    doc.setFillColor(...BK);doc.rect(mg,y-4,cw,8,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(...WH);
+    doc.text('CONCEPTO',cCon,y);doc.text('PRECIO/UD',cPu,y,{align:'right'});
+    doc.text('UDS',cUd,y,{align:'center'});doc.text('TOTAL',cTot,y,{align:'right'});
+    y+=7;rowIdx=0;
+  }
+
+  function tRow(label,unitP,qty,totalP){
+    pg();
+    if(rowIdx%2===0){doc.setFillColor(252,251,249);doc.rect(mg,y-3.5,cw,5.5,'F')}
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...DK);
+    const lines=doc.splitTextToSize(label,cw-76);
+    doc.text(lines,cCon,y);
+    doc.setTextColor(...LT);doc.setFontSize(8);
+    doc.text(fE(unitP),cPu,y,{align:'right'});
+    doc.setTextColor(...DK);doc.text(String(qty),cUd,y,{align:'center'});
+    doc.setFont('helvetica','bold');doc.setFontSize(8.5);
+    doc.text(fE(totalP),cTot,y,{align:'right'});
+    y+=lines.length*4.5+1.5;rowIdx++;
+  }
+
+  function tSec(title){
+    pg();y+=3;
+    doc.setFillColor(...BG);doc.rect(mg,y-4,cw,7,'F');
+    doc.setDrawColor(...OR);doc.setLineWidth(0.6);doc.line(mg,y-4,mg,y+3);
+    doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...OR);
+    doc.text(title.toUpperCase(),mg+4,y);y+=6;
+  }
+
+  tHead();
+  tSec('Contenedor');
+  tRow('Modelo '+m.name+' - '+m.size+' - Contenedor vacio con puertas',m.price,1,m.price);
+  if(color)tRow('Pintura '+color.n+' (interior + exterior)',CC,1,CC);
+
+  for(const cat of CATS){
+    const items=Object.entries(cart).filter(([pid])=>P.find(x=>String(x.id)===String(pid))?.cat===cat.id);
+    if(!items.length)continue;
+    tSec(cat.name);
+    for(const[pid,qty]of items){const p=P.find(x=>String(x.id)===String(pid));if(!p)continue;tRow(p.w?p.name+' '+p.w:p.name,p.price,qty,p.price*qty)}
+  }
+
+  if(wantT&&tCost>0){tSec('Transporte');const pn=PROV_NAME[tCP.substring(0,2)]||'';tRow('Envio a '+pn+' (CP '+tCP+') - '+fmtPdf(tKm)+' km',tCost,1,tCost)}
+
+  // ═══ TOTALS ═══
+  y+=6;pg();
+  const baseTotal=getT();const iva21=baseTotal*0.21;const totalIVA=baseTotal*1.21;
+  const bx=R-86,bw=86,bh=38;
+
+  doc.setFillColor(...WH);doc.rect(bx,y-2,bw,bh,'F');
+  doc.setDrawColor(...BK);doc.setLineWidth(1.2);doc.rect(bx,y-2,bw,bh,'S');
+
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...LT);
+  doc.text('Base imponible',bx+4,y+6);doc.setTextColor(...DK);doc.text(fE(baseTotal),bx+bw-4,y+6,{align:'right'});
+  doc.setTextColor(...LT);doc.text('IVA 21%',bx+4,y+13);doc.setTextColor(...DK);doc.text(fE(iva21),bx+bw-4,y+13,{align:'right'});
+
+  doc.setDrawColor(...BK);doc.setLineWidth(0.6);doc.line(bx+4,y+18,bx+bw-4,y+18);
+
+  doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(...BK);
+  doc.text('TOTAL',bx+4,y+27);doc.text(fE(totalIVA),bx+bw-4,y+27,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...LT);
+  doc.text('IVA incluido',bx+4,y+33);
+  y+=bh+6;
+
+  // ═══ ACCESSORIES GRID (5 columns) with images ═══
+  const allItems=[];
+  for(const cat of CATS){
+    const items=Object.entries(cart).filter(([pid])=>P.find(x=>String(x.id)===String(pid))?.cat===cat.id);
+    for(const[pid,qty]of items){const p=P.find(x=>String(x.id)===String(pid));if(p){
+      const tid=p.t||p.id;
+      const imgKey=typeof p.id==='string'?p.t:p.id;
+      allItems.push({name:p.w?p.name+' '+p.w:p.name,qty,imgKey,b64:window._accImgCache?.[imgKey]||null})
+    }}
+  }
+  if(allItems.length>0){
+    pg();
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...BK);
+    doc.text('RESUMEN DE ACCESORIOS SELECCIONADOS',mg,y);y+=5;
+
+    const cols=5,gw=cw/cols,gh=22;
+    const imgH=12,imgW=12;
+    for(let i=0;i<allItems.length;i++){
+      if(i%cols===0&&i>0)y+=gh;
+      pg();
+      const col=i%cols;
+      const x=mg+col*gw;
+      // Cell border
+      doc.setDrawColor(220,220,220);doc.setLineWidth(0.2);doc.rect(x,y,gw,gh,'S');
+      // Image
+      const it=allItems[i];
+      if(it.b64){try{doc.addImage(it.b64,'JPEG',x+1,y+1,imgW,imgH)}catch(e){}}
+      // Name + qty
+      doc.setFont('helvetica','normal');doc.setFontSize(5.5);doc.setTextColor(...DK);
+      const txt=doc.splitTextToSize(it.name,gw-imgW-5);
+      doc.text(txt[0]||(it.name.substring(0,15)),x+imgW+3,y+5);
+      doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...OR);
+      doc.text('x'+it.qty,x+imgW+3,y+11);
+    }
+    y+=gh+6;
+  }
+
+  // ═══ COMMENTS ═══
+  if(comments.trim()){
+    pg();
+    doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...OR);
+    doc.text('OBSERVACIONES DEL CLIENTE',mg,y);y+=5;
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...DK);
+    const cl=doc.splitTextToSize(comments,cw);doc.text(cl,mg,y);y+=cl.length*4.5+4;
+  }
+
+  // ═══ DISCLAIMER ═══
+  pg();y+=2;
+  doc.setFillColor(250,248,245);doc.rect(mg,y-3,cw,32,'F');
+  doc.setDrawColor(...OR);doc.setLineWidth(0.3);doc.rect(mg,y-3,cw,32,'S');
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...BK);
+  doc.text('PRESUPUESTO ORIENTATIVO - NO VINCULANTE',mg+5,y+3);
+  doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(100,100,100);
+  doc.text('Este documento ha sido generado automaticamente a traves del configurador web de Box Cube Gym.',mg+5,y+9);
+  doc.text('Tiene unicamente finalidad informativa y orientativa. Los precios y plazos pueden variar.',mg+5,y+13);
+  doc.setFont('helvetica','bold');
+  doc.text('Para obtener un presupuesto definitivo, contacte con nuestro equipo comercial:',mg+5,y+18);
+  doc.setTextColor(...OR);
+  doc.text('604 98 90 88    info@boxcubegym.com    www.boxcubegym.com',mg+5,y+23);
+  doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...LT);
+  doc.text('Generado: '+fechaHora+'   |   Validez hasta: '+validez,mg+5,y+28);
+  y+=36;
+
+  // ═══ LOGO + COMMERCIAL MESSAGE ═══
+  pg();
+  try{doc.addImage(PDF_LOGO,'JPEG',W/2-14,y,28,28)}catch(e){}
+  y+=32;
+  doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...BK);
+  doc.text('Consulta con nosotros para instalaciones',W/2,y,{align:'center'});y+=5;
+  doc.text('de gimnasio tradicional',W/2,y,{align:'center'});y+=7;
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...DK);
+  doc.text('M\u00E1s de 25 a\u00F1os de experiencia',W/2,y,{align:'center'});y+=5;
+  doc.text('M\u00E1s de 1.000 centros instalados en toda Espa\u00F1a',W/2,y,{align:'center'});y+=10;
+
+  // ═══ FOOTER on all pages ═══
+  const totalPages=doc.internal.getNumberOfPages();
+  for(let i=1;i<=totalPages;i++){
+    doc.setPage(i);
+    doc.setFillColor(...OR);doc.rect(0,H-4,W,4,'F');
+    doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...LT);
+    doc.text('Box Cube Gym | Grupo Contact Fitness S.L. | CIF B98145063 | Ctra. Puebla de Farnals a El Puig, s/n, Nave 1 | 46540 El Puig (Valencia)',W/2,H-8,{align:'center'});
+    doc.text('Pag. '+i+' / '+totalPages,R,H-8,{align:'right'});
+  }
+
+  // Download
+  const uint8=doc.output('arraybuffer');
+  if(window._dlCap){
+    window._dlCap.save({filename:'Presupuesto-BoxCubeGym-'+ref+'.pdf',data:new Uint8Array(uint8)}).catch(function(){alert('No se pudo descargar. Intentalo de nuevo.')});
+  }else{
+    try{const b=doc.output('blob');const u=URL.createObjectURL(b);window.open(u)}catch(e){alert('La descarga no esta disponible en esta vista.')}
+  }
+}
+
+function fmtPdf(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+
+// Init downloads capability
+(async function(){try{const d=await claude.use('downloads');if(d)window._dlCap=d}catch(e){}})();
+
+function render(){renderProgress();renderPanel();updateBar()}
+
+function submitLead(){
+  const n=document.getElementById('ln').value.trim(),p=document.getElementById('lp').value.trim(),e=document.getElementById('le').value.trim();
+  const err=document.getElementById('lerr');
+  if(!n||!p||!e){err.classList.add('show');return}
+  if(!e.includes('@')){err.textContent='Introduce un email válido';err.classList.add('show');return}
+  err.classList.remove('show');
+  leadName=n;leadPhone=p;leadEmail=e;
+  document.getElementById('overlay').classList.add('hidden');
+}
+
+render();
+</script>
+</body>
+</html>
