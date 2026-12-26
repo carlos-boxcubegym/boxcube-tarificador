@@ -1,0 +1,1265 @@
+{
+  "version": "1.7",
+  "updated": "2026-12-26T22:51:58.654Z",
+  "models": [
+    {
+      "id": "atrio",
+      "name": "Atrio",
+      "price": 14876,
+      "img": "imgs/schema-atrio.png",
+      "users": "4 – 6",
+      "size": "2,30 × 1,90 × 2,50 m",
+      "m2": "4,37",
+      "m3": "10,93",
+      "desc": "El más compacto"
+    },
+    {
+      "id": "pizarro",
+      "name": "Pizarro",
+      "price": 17355,
+      "img": "imgs/schema-pizarro.png",
+      "users": "8 – 12",
+      "size": "2,90 × 2,30 × 2,50 m",
+      "m2": "6,67",
+      "m3": "16,68",
+      "desc": "Robusto y versátil"
+    },
+    {
+      "id": "magallanes",
+      "name": "Magallanes",
+      "price": 19835,
+      "img": "imgs/schema-magallanes.png",
+      "users": "8 – 12",
+      "size": "2,30 × 3,90 × 2,50 m",
+      "m2": "8,97",
+      "m3": "22,43",
+      "desc": "El más grande"
+    }
+  ],
+  "categories": [
+    {
+      "id": 200,
+      "name": "Accesorios Fijos",
+      "icon": "🔩",
+      "short": "Fijos",
+      "sub": "Racks, poleas, soportes de barra, landmine, cuerda de batalla…"
+    },
+    {
+      "id": 13,
+      "name": "Accesorios de Estructura",
+      "icon": "🏗️",
+      "short": "Estructura",
+      "sub": "Complementos para las estructuras del contenedor"
+    },
+    {
+      "id": 9,
+      "name": "Bancos y Maquinaria",
+      "icon": "🏋️",
+      "short": "Bancos",
+      "sub": "Bancos regulables, multipoleas, multipower…"
+    },
+    {
+      "id": 12,
+      "name": "Cardio",
+      "icon": "🫀",
+      "short": "Cardio",
+      "sub": "Air bike, bicis, cintas, remos, skierg…"
+    },
+    {
+      "id": 100,
+      "name": "Mancuernas",
+      "icon": "🔸",
+      "short": "Mancuernas",
+      "sub": "Mancuernas hexagonales de goma, todas las medidas"
+    },
+    {
+      "id": 101,
+      "name": "Kettlebells",
+      "icon": "🟠",
+      "short": "Kettlebells",
+      "sub": "Kettlebells de goma, de 2 a 30 kg"
+    },
+    {
+      "id": 102,
+      "name": "Discos",
+      "icon": "⚫",
+      "short": "Discos",
+      "sub": "TPU, olímpicos, bumper y body pump"
+    },
+    {
+      "id": 10,
+      "name": "Barras",
+      "icon": "💪",
+      "short": "Barras",
+      "sub": "Olímpica, hexagonal, romana, zeta, granjero…"
+    },
+    {
+      "id": 11,
+      "name": "Material Funcional",
+      "icon": "⚡",
+      "short": "Funcional",
+      "sub": "TRX, sacos, wall ball, slam ball, cuerdas…"
+    },
+    {
+      "id": 8,
+      "name": "Agarres para Poleas",
+      "icon": "🔗",
+      "short": "Agarres",
+      "sub": "Barras y agarres para las máquinas de poleas"
+    },
+    {
+      "id": 5,
+      "name": "Suelos Técnicos",
+      "icon": "🟫",
+      "short": "Suelos",
+      "sub": "Caucho y césped artificial. Precio por metro cuadrado."
+    }
+  ],
+  "products": [
+    {
+      "id": 30,
+      "name": "Soporte Seguridad Rack",
+      "price": 173,
+      "cat": 200
+    },
+    {
+      "id": 29,
+      "name": "Soporte Barra en Rack (par)",
+      "price": 40,
+      "cat": 200
+    },
+    {
+      "id": 93,
+      "name": "Doble Polea Plana regulable",
+      "price": 1200,
+      "cat": 200
+    },
+    {
+      "id": 94,
+      "name": "Multipolea a Discos",
+      "price": 1200,
+      "cat": 200
+    },
+    {
+      "id": 92,
+      "name": "Multipolea a Placas",
+      "price": 1300,
+      "cat": 200
+    },
+    {
+      "id": 32,
+      "name": "Soporte Landmine",
+      "price": 79,
+      "cat": 200
+    },
+    {
+      "id": 28,
+      "name": "Soporte Cuerda Batalla",
+      "price": 15,
+      "cat": 200
+    },
+    {
+      "id": 36,
+      "name": "Par Brazos Press",
+      "price": 288,
+      "cat": 200
+    },
+    {
+      "id": 34,
+      "name": "Soporte para Piernas",
+      "price": 55,
+      "cat": 200
+    },
+    {
+      "id": 33,
+      "name": "Soporte Fondos Paralela",
+      "price": 50,
+      "cat": 200
+    },
+    {
+      "id": 162,
+      "name": "Accesorio Fondos y Abdominal",
+      "price": 250,
+      "cat": 13
+    },
+    {
+      "id": 43,
+      "name": "Acople Cuerda de Trepa",
+      "price": 700,
+      "cat": 13
+    },
+    {
+      "id": 42,
+      "name": "Acople Elevaciones Laterales",
+      "price": 230,
+      "cat": 13
+    },
+    {
+      "id": 45,
+      "name": "Acople Polea",
+      "price": 35,
+      "cat": 13
+    },
+    {
+      "id": 41,
+      "name": "Acople Sentadillas",
+      "price": 390,
+      "cat": 13
+    },
+    {
+      "id": 39,
+      "name": "Acople de Banco",
+      "price": 250,
+      "cat": 13
+    },
+    {
+      "id": 40,
+      "name": "Bandeja Salto Pliométrica",
+      "price": 250,
+      "cat": 13
+    },
+    {
+      "id": 244,
+      "name": "Columna Isoinercial",
+      "price": 653,
+      "cat": 13
+    },
+    {
+      "id": 46,
+      "name": "Cronómetro de Pared",
+      "price": 132,
+      "cat": 13
+    },
+    {
+      "id": 31,
+      "name": "Diana Wall Ball",
+      "price": 70,
+      "cat": 13
+    },
+    {
+      "id": 245,
+      "name": "Plataforma Isoinercial",
+      "price": 653,
+      "cat": 13
+    },
+    {
+      "id": 35,
+      "name": "Polea Retráctil",
+      "price": 80,
+      "cat": 13
+    },
+    {
+      "id": 37,
+      "name": "Polea Cuerda sin Fin",
+      "price": 450,
+      "cat": 13
+    },
+    {
+      "id": 246,
+      "name": "Rampa de Acceso",
+      "price": 124,
+      "cat": 13
+    },
+    {
+      "id": 235,
+      "name": "Skierg con Acople Estructura",
+      "price": 620,
+      "cat": 13
+    },
+    {
+      "id": 165,
+      "name": "Soporte Cuadriceps/Femoral",
+      "price": 207,
+      "cat": 13
+    },
+    {
+      "id": 38,
+      "name": "Soporte Asiento Cuadriceps",
+      "price": 350,
+      "cat": 13
+    },
+    {
+      "id": 44,
+      "name": "Cilindro Deslizamiento",
+      "price": 350,
+      "cat": 13
+    },
+    {
+      "id": 90,
+      "name": "Banco Femoral a Discos",
+      "price": 900,
+      "cat": 9
+    },
+    {
+      "id": 89,
+      "name": "Banco Regulable",
+      "price": 372,
+      "cat": 9
+    },
+    {
+      "id": 88,
+      "name": "Banco Regulable con Declinación",
+      "price": 400,
+      "cat": 9
+    },
+    {
+      "id": 91,
+      "name": "Banco Sissy",
+      "price": 320,
+      "cat": 9
+    },
+    {
+      "id": 237,
+      "name": "Multipower Multifunción",
+      "price": 909,
+      "cat": 9
+    },
+    {
+      "id": 168,
+      "name": "Máquina Femoral/Cuadriceps",
+      "price": 1479,
+      "cat": 9
+    },
+    {
+      "id": 48,
+      "name": "Air Bike",
+      "price": 800,
+      "cat": 12
+    },
+    {
+      "id": 47,
+      "name": "Bici Spin Magnética",
+      "price": 530,
+      "cat": 12
+    },
+    {
+      "id": 49,
+      "name": "Bici Spin con Display",
+      "price": 600,
+      "cat": 12
+    },
+    {
+      "id": 52,
+      "name": "Cinta Curva Profesional",
+      "price": 2066,
+      "cat": 12
+    },
+    {
+      "id": 254,
+      "name": "Cinta de correr R4603",
+      "price": 554,
+      "cat": 12
+    },
+    {
+      "id": 173,
+      "name": "Máquina Melé",
+      "price": 4959,
+      "cat": 12
+    },
+    {
+      "id": 50,
+      "name": "Remo Cardio por Aire",
+      "price": 900,
+      "cat": 12
+    },
+    {
+      "id": 53,
+      "name": "Skierg",
+      "price": 900,
+      "cat": 12
+    },
+    {
+      "id": 51,
+      "name": "Step",
+      "price": 1200,
+      "cat": 12
+    },
+    {
+      "id": "m-225",
+      "name": "Mancuerna Hex Goma",
+      "w": "2 kg",
+      "price": 9.91,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-226",
+      "name": "Mancuerna Hex Goma",
+      "w": "4 kg",
+      "price": 19.83,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-216",
+      "name": "Mancuerna Hex Goma",
+      "w": "5 kg",
+      "price": 24.79,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-227",
+      "name": "Mancuerna Hex Goma",
+      "w": "6 kg",
+      "price": 29.75,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-228",
+      "name": "Mancuerna Hex Goma",
+      "w": "8 kg",
+      "price": 39.66,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-213",
+      "name": "Mancuerna Hex Goma",
+      "w": "10 kg",
+      "price": 49.58,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-218",
+      "name": "Mancuerna Hex Goma",
+      "w": "12,5 kg",
+      "price": 61.98,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-214",
+      "name": "Mancuerna Hex Goma",
+      "w": "15 kg",
+      "price": 74.38,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-219",
+      "name": "Mancuerna Hex Goma",
+      "w": "17,5 kg",
+      "price": 86.77,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-215",
+      "name": "Mancuerna Hex Goma",
+      "w": "20 kg",
+      "price": 99.17,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-301",
+      "name": "Mancuerna Hex Goma",
+      "w": "25 kg",
+      "price": 125,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-332",
+      "name": "Mancuerna Hex Goma",
+      "w": "30 kg",
+      "price": 150,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-333",
+      "name": "Mancuerna Hex Goma",
+      "w": "37,5 kg",
+      "price": 187.5,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-339",
+      "name": "Mancuerna Hex Goma",
+      "w": "40 kg",
+      "price": 200,
+      "cat": 100,
+      "t": 76
+    },
+    {
+      "id": "m-rack",
+      "name": "Rack Mancuernas Studio",
+      "price": 174,
+      "cat": 100,
+      "t": 230
+    },
+    {
+      "id": "k-242",
+      "name": "Kettlebell Goma",
+      "w": "2 kg",
+      "price": 8.26,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-243",
+      "name": "Kettlebell Goma",
+      "w": "4 kg",
+      "price": 16.52,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-244",
+      "name": "Kettlebell Goma",
+      "w": "6 kg",
+      "price": 24.79,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-310",
+      "name": "Kettlebell Goma",
+      "w": "8 kg",
+      "price": 33.04,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-245",
+      "name": "Kettlebell Goma",
+      "w": "10 kg",
+      "price": 41.32,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-270",
+      "name": "Kettlebell Goma",
+      "w": "12 kg",
+      "price": 49.56,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-246",
+      "name": "Kettlebell Goma",
+      "w": "14 kg",
+      "price": 57.85,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-247",
+      "name": "Kettlebell Goma",
+      "w": "16 kg",
+      "price": 66.11,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-248",
+      "name": "Kettlebell Goma",
+      "w": "18 kg",
+      "price": 74.38,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-249",
+      "name": "Kettlebell Goma",
+      "w": "20 kg",
+      "price": 82.64,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-250",
+      "name": "Kettlebell Goma",
+      "w": "24 kg",
+      "price": 99.17,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-466",
+      "name": "Kettlebell Goma",
+      "w": "26 kg",
+      "price": 105,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-251",
+      "name": "Kettlebell Goma",
+      "w": "28 kg",
+      "price": 115.7,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "k-252",
+      "name": "Kettlebell Goma",
+      "w": "30 kg",
+      "price": 123.96,
+      "cat": 101,
+      "t": 73
+    },
+    {
+      "id": "d-156",
+      "name": "Disco TPU",
+      "w": "2 kg",
+      "price": 9.09,
+      "cat": 102,
+      "t": 141
+    },
+    {
+      "id": "d-157",
+      "name": "Disco TPU",
+      "w": "8 kg",
+      "price": 36.36,
+      "cat": 102,
+      "t": 141
+    },
+    {
+      "id": "d-158",
+      "name": "Disco TPU",
+      "w": "10 kg",
+      "price": 45.45,
+      "cat": 102,
+      "t": 141
+    },
+    {
+      "id": "d-159",
+      "name": "Disco TPU",
+      "w": "15 kg",
+      "price": 68.18,
+      "cat": 102,
+      "t": 141
+    },
+    {
+      "id": "d-160",
+      "name": "Disco TPU",
+      "w": "20 kg",
+      "price": 90.9,
+      "cat": 102,
+      "t": 141
+    },
+    {
+      "id": "d-212",
+      "name": "Disco Agarre Olímpico",
+      "w": "2,5 kg",
+      "price": 8.26,
+      "cat": 102,
+      "t": 145
+    },
+    {
+      "id": "d-211",
+      "name": "Disco Agarre Olímpico",
+      "w": "5 kg",
+      "price": 16.52,
+      "cat": 102,
+      "t": 145
+    },
+    {
+      "id": "d-168",
+      "name": "Disco Agarre Olímpico",
+      "w": "10 kg",
+      "price": 33.05,
+      "cat": 102,
+      "t": 145
+    },
+    {
+      "id": "d-169",
+      "name": "Disco Agarre Olímpico",
+      "w": "15 kg",
+      "price": 49.58,
+      "cat": 102,
+      "t": 145
+    },
+    {
+      "id": "d-210",
+      "name": "Disco Agarre Olímpico",
+      "w": "20 kg",
+      "price": 66.11,
+      "cat": 102,
+      "t": 145
+    },
+    {
+      "id": "d-302",
+      "name": "Disco Agarre Olímpico",
+      "w": "25 kg",
+      "price": 82.6,
+      "cat": 102,
+      "t": 145
+    },
+    {
+      "id": "d-308",
+      "name": "Disco Bumper",
+      "w": "1,25 kg",
+      "price": 6.19,
+      "cat": 102,
+      "t": 149
+    },
+    {
+      "id": "d-309",
+      "name": "Disco Bumper",
+      "w": "2,5 kg",
+      "price": 12.39,
+      "cat": 102,
+      "t": 149
+    },
+    {
+      "id": "d-255",
+      "name": "Disco Bumper",
+      "w": "5 kg",
+      "price": 24.79,
+      "cat": 102,
+      "t": 149
+    },
+    {
+      "id": "d-253",
+      "name": "Disco Bumper",
+      "w": "10 kg",
+      "price": 49.58,
+      "cat": 102,
+      "t": 149
+    },
+    {
+      "id": "d-256",
+      "name": "Disco Bumper",
+      "w": "15 kg",
+      "price": 74.38,
+      "cat": 102,
+      "t": 149
+    },
+    {
+      "id": "d-254",
+      "name": "Disco Bumper",
+      "w": "20 kg",
+      "price": 99.17,
+      "cat": 102,
+      "t": 149
+    },
+    {
+      "id": "d-257",
+      "name": "Disco Bumper",
+      "w": "25 kg",
+      "price": 123.96,
+      "cat": 102,
+      "t": 149
+    },
+    {
+      "id": "d-239",
+      "name": "Disco Body Pump",
+      "w": "1,25 kg",
+      "price": 5,
+      "cat": 102,
+      "t": 159
+    },
+    {
+      "id": "d-240",
+      "name": "Disco Body Pump",
+      "w": "2,5 kg",
+      "price": 10,
+      "cat": 102,
+      "t": 160
+    },
+    {
+      "id": "d-241",
+      "name": "Disco Body Pump",
+      "w": "5 kg",
+      "price": 20,
+      "cat": 102,
+      "t": 161
+    },
+    {
+      "id": "bo-195",
+      "name": "Barra Olímpica",
+      "w": "1,20 m",
+      "price": 70,
+      "cat": 10,
+      "t": 80
+    },
+    {
+      "id": "bo-196",
+      "name": "Barra Olímpica",
+      "w": "1,50 m",
+      "price": 90,
+      "cat": 10,
+      "t": 80
+    },
+    {
+      "id": "bo-197",
+      "name": "Barra Olímpica",
+      "w": "1,80 m",
+      "price": 124,
+      "cat": 10,
+      "t": 80
+    },
+    {
+      "id": "bo-463",
+      "name": "Barra Olímpica",
+      "w": "2,00 m",
+      "price": 125,
+      "cat": 10,
+      "t": 80
+    },
+    {
+      "id": "bo-198",
+      "name": "Barra Olímpica",
+      "w": "2,20 m",
+      "price": 140,
+      "cat": 10,
+      "t": 80
+    },
+    {
+      "id": 84,
+      "name": "Barra Hexagonal",
+      "price": 180,
+      "cat": 10
+    },
+    {
+      "id": 83,
+      "name": "Barra Romana",
+      "price": 160,
+      "cat": 10
+    },
+    {
+      "id": 82,
+      "name": "Barra Zeta 1,20 m",
+      "price": 150,
+      "cat": 10
+    },
+    {
+      "id": 86,
+      "name": "Barra en W (Tríceps)",
+      "price": 70,
+      "cat": 10
+    },
+    {
+      "id": 87,
+      "name": "Barra de Granjero (Par)",
+      "price": 150,
+      "cat": 10
+    },
+    {
+      "id": 85,
+      "name": "Barra Especial Sentadillas",
+      "price": 190,
+      "cat": 10
+    },
+    {
+      "id": 158,
+      "name": "Barra Body Pump 1,40 m",
+      "price": 21,
+      "cat": 10
+    },
+    {
+      "id": 348,
+      "name": "Barra Multiagarre 2,20 m",
+      "price": 170,
+      "cat": 10
+    },
+    {
+      "id": 349,
+      "name": "Barra Terracota 2,20 m",
+      "price": 190,
+      "cat": 10
+    },
+    {
+      "id": 75,
+      "name": "Protector Cervical",
+      "price": 12,
+      "cat": 10
+    },
+    {
+      "id": 78,
+      "name": "Topes Barra Olímpica (par)",
+      "price": 8,
+      "cat": 10
+    },
+    {
+      "id": 79,
+      "name": "Topes Barra Body Pump (par)",
+      "price": 5,
+      "cat": 10
+    },
+    {
+      "id": 65,
+      "name": "Aros de Pilates",
+      "price": 14,
+      "cat": 11
+    },
+    {
+      "id": 69,
+      "name": "Cajón Pliométrico",
+      "price": 120,
+      "cat": 11
+    },
+    {
+      "id": 67,
+      "name": "Chaleco Lastrado",
+      "price": 132,
+      "cat": 11
+    },
+    {
+      "id": 66,
+      "name": "Colchoneta Lumbar",
+      "price": 20,
+      "cat": 11
+    },
+    {
+      "id": 58,
+      "name": "Colchoneta Ejercicios",
+      "price": 8,
+      "cat": 11
+    },
+    {
+      "id": 63,
+      "name": "Comba Rápida",
+      "price": 8,
+      "cat": 11
+    },
+    {
+      "id": 64,
+      "name": "Conos Señalización",
+      "price": 7,
+      "cat": 11
+    },
+    {
+      "id": "cb-229",
+      "name": "Cuerda de Batalla",
+      "w": "9 m",
+      "price": 40.5,
+      "cat": 11,
+      "t": 54
+    },
+    {
+      "id": "cb-204",
+      "name": "Cuerda de Batalla",
+      "w": "15 m",
+      "price": 78.51,
+      "cat": 11,
+      "t": 54
+    },
+    {
+      "id": 55,
+      "name": "Cuerda de Trepa 5 m",
+      "price": 41,
+      "cat": 11
+    },
+    {
+      "id": 59,
+      "name": "Fitball",
+      "price": 15,
+      "cat": 11
+    },
+    {
+      "id": 131,
+      "name": "Gomas Resistencia (pack 5)",
+      "price": 45,
+      "cat": 11
+    },
+    {
+      "id": 60,
+      "name": "Picas Entrenamiento (uni.)",
+      "price": 8,
+      "cat": 11
+    },
+    {
+      "id": 72,
+      "name": "Pizarra Táctica",
+      "price": 25,
+      "cat": 11
+    },
+    {
+      "id": 208,
+      "name": "Plyobox 4 cajones",
+      "price": 145,
+      "cat": 11
+    },
+    {
+      "id": 155,
+      "name": "Roller Foam",
+      "price": 14,
+      "cat": 11
+    },
+    {
+      "id": 70,
+      "name": "Rueda Entrenamiento",
+      "price": 800,
+      "cat": 11
+    },
+    {
+      "id": "sb-230",
+      "name": "Saco Búlgaro",
+      "w": "5 kg",
+      "price": 26.44,
+      "cat": 11,
+      "t": 68
+    },
+    {
+      "id": "sb-185",
+      "name": "Saco Búlgaro",
+      "w": "8 kg",
+      "price": 28.92,
+      "cat": 11,
+      "t": 68
+    },
+    {
+      "id": "sb-184",
+      "name": "Saco Búlgaro",
+      "w": "10 kg",
+      "price": 30.57,
+      "cat": 11,
+      "t": 68
+    },
+    {
+      "id": "sb-186",
+      "name": "Saco Búlgaro",
+      "w": "12 kg",
+      "price": 29.75,
+      "cat": 11,
+      "t": 68
+    },
+    {
+      "id": "sl-187",
+      "name": "Saco Lastrado",
+      "w": "8 kg",
+      "price": 44.62,
+      "cat": 11,
+      "t": 57
+    },
+    {
+      "id": "sl-188",
+      "name": "Saco Lastrado",
+      "w": "10 kg",
+      "price": 47.93,
+      "cat": 11,
+      "t": 57
+    },
+    {
+      "id": "sl-189",
+      "name": "Saco Lastrado",
+      "w": "15 kg",
+      "price": 52.89,
+      "cat": 11,
+      "t": 57
+    },
+    {
+      "id": "sl-231",
+      "name": "Saco Lastrado",
+      "w": "20 kg",
+      "price": 57.02,
+      "cat": 11,
+      "t": 57
+    },
+    {
+      "id": "sl-232",
+      "name": "Saco Lastrado",
+      "w": "25 kg",
+      "price": 61.16,
+      "cat": 11,
+      "t": 57
+    },
+    {
+      "id": 226,
+      "name": "Saco de Boxeo",
+      "price": 154,
+      "cat": 11
+    },
+    {
+      "id": 227,
+      "name": "Uppercut Boxing Bag",
+      "price": 120,
+      "cat": 11
+    },
+    {
+      "id": 61,
+      "name": "TRX",
+      "price": 34,
+      "cat": 11
+    },
+    {
+      "id": 71,
+      "name": "Trineo de Arrastre",
+      "price": 107,
+      "cat": 11
+    },
+    {
+      "id": "wb-311",
+      "name": "Wall Ball",
+      "w": "2 kg",
+      "price": 41.32,
+      "cat": 11,
+      "t": 126
+    },
+    {
+      "id": "wb-182",
+      "name": "Wall Ball",
+      "w": "3 kg",
+      "price": 32.23,
+      "cat": 11,
+      "t": 126
+    },
+    {
+      "id": "wb-312",
+      "name": "Wall Ball",
+      "w": "4 kg",
+      "price": 41.32,
+      "cat": 11,
+      "t": 126
+    },
+    {
+      "id": "wb-178",
+      "name": "Wall Ball",
+      "w": "5 kg",
+      "price": 37.1,
+      "cat": 11,
+      "t": 126
+    },
+    {
+      "id": "wb-313",
+      "name": "Wall Ball",
+      "w": "6 kg",
+      "price": 41.32,
+      "cat": 11,
+      "t": 126
+    },
+    {
+      "id": "wb-179",
+      "name": "Wall Ball",
+      "w": "7 kg",
+      "price": 42.97,
+      "cat": 11,
+      "t": 126
+    },
+    {
+      "id": "wb-314",
+      "name": "Wall Ball",
+      "w": "8 kg",
+      "price": 41.32,
+      "cat": 11,
+      "t": 126
+    },
+    {
+      "id": "wb-180",
+      "name": "Wall Ball",
+      "w": "9 kg",
+      "price": 49.58,
+      "cat": 11,
+      "t": 126
+    },
+    {
+      "id": "wb-181",
+      "name": "Wall Ball",
+      "w": "10 kg",
+      "price": 57.85,
+      "cat": 11,
+      "t": 126
+    },
+    {
+      "id": "smb-306",
+      "name": "Slam Ball",
+      "w": "10 kg",
+      "price": 49,
+      "cat": 11,
+      "t": 207
+    },
+    {
+      "id": "smb-337",
+      "name": "Slam Ball",
+      "w": "15 kg",
+      "price": 60,
+      "cat": 11,
+      "t": 207
+    },
+    {
+      "id": "smb-336",
+      "name": "Slam Ball",
+      "w": "20 kg",
+      "price": 78,
+      "cat": 11,
+      "t": 207
+    },
+    {
+      "id": 101,
+      "name": "Barra Bíceps en V",
+      "price": 35,
+      "cat": 8
+    },
+    {
+      "id": 98,
+      "name": "Dominadas Corta Paralelo",
+      "price": 45,
+      "cat": 8
+    },
+    {
+      "id": 99,
+      "name": "Dominadas Larga Paralelo",
+      "price": 55,
+      "cat": 8
+    },
+    {
+      "id": 100,
+      "name": "Barra Recta",
+      "price": 35,
+      "cat": 8
+    },
+    {
+      "id": 106,
+      "name": "Agarre de Cuerda",
+      "price": 9,
+      "cat": 8
+    },
+    {
+      "id": 107,
+      "name": "Agarre de Jalón",
+      "price": 50,
+      "cat": 8
+    },
+    {
+      "id": 103,
+      "name": "Agarre Mano Cerrado (uni.)",
+      "price": 20,
+      "cat": 8
+    },
+    {
+      "id": 105,
+      "name": "Agarre Remo en V",
+      "price": 35,
+      "cat": 8
+    },
+    {
+      "id": 104,
+      "name": "Agarre V Maneral Paralelo",
+      "price": 37,
+      "cat": 8
+    },
+    {
+      "id": 102,
+      "name": "Agarre V Tríceps",
+      "price": 35,
+      "cat": 8
+    },
+    {
+      "id": 108,
+      "name": "Multiagarre",
+      "price": 210,
+      "cat": 8
+    },
+    {
+      "id": 95,
+      "name": "Suelo Caucho 1×1 m",
+      "price": 25,
+      "cat": 5
+    },
+    {
+      "id": 6,
+      "name": "Suelo Césped 35 mm",
+      "price": 14,
+      "cat": 5
+    }
+  ]
+}

@@ -172,7 +172,7 @@ body{font-family:var(--body);color:var(--text);background:var(--light);line-heig
 </div>
 
 <script>
-const MODELS=[
+let MODELS=[
   {id:'atrio',name:'Atrio',price:14876,img:'imgs/schema-atrio.png',users:'4 – 6',size:'2,30 × 1,90 × 2,50 m',m2:'4,37',m3:'10,93',desc:'El más compacto'},
   {id:'pizarro',name:'Pizarro',price:17355,img:'imgs/schema-pizarro.png',users:'8 – 12',size:'2,90 × 2,30 × 2,50 m',m2:'6,67',m3:'16,68',desc:'Robusto y versátil'},
   {id:'magallanes',name:'Magallanes',price:19835,img:'imgs/schema-magallanes.png',users:'8 – 12',size:'2,30 × 3,90 × 2,50 m',m2:'8,97',m3:'22,43',desc:'El más grande'}
@@ -180,7 +180,7 @@ const MODELS=[
 const COLORS=[{n:'Azul RAL 5010',h:'#0E4B8C'},{n:'Rojo RAL 3020',h:'#C1121C'},{n:'Verde RAL 6005',h:'#114232'},{n:'Negro RAL 9005',h:'#0A0A0A'},{n:'Gris RAL 7016',h:'#383E42'},{n:'Blanco RAL 9010',h:'#F1F0EA'},{n:'Naranja RAL 2004',h:'#E25303'},{n:'Beige RAL 1015',h:'#E6D2B5'}];
 const CC=900;
 
-const CATS=[
+let CATS=[
   {id:200,name:'Accesorios Fijos',icon:'🔩',short:'Fijos',sub:'Racks, poleas, soportes de barra, landmine, cuerda de batalla…'},
   {id:13,name:'Accesorios de Estructura',icon:'🏗️',short:'Estructura',sub:'Complementos para las estructuras del contenedor'},
   {id:9,name:'Bancos y Maquinaria',icon:'🏋️',short:'Bancos',sub:'Bancos regulables, multipoleas, multipower…'},
@@ -195,7 +195,7 @@ const CATS=[
 ];
 
 const NI=new Set([168,349,230]);
-const P=[
+let P=[
   // 200 — Accesorios Fijos (extracted from cat 13 and cat 9)
   {id:30,name:'Soporte Seguridad Rack',price:173,cat:200},{id:29,name:'Soporte Barra en Rack (par)',price:40,cat:200},{id:93,name:'Doble Polea Plana regulable',price:1200,cat:200},{id:94,name:'Multipolea a Discos',price:1200,cat:200},{id:92,name:'Multipolea a Placas',price:1300,cat:200},{id:32,name:'Soporte Landmine',price:79,cat:200},{id:28,name:'Soporte Cuerda Batalla',price:15,cat:200},{id:36,name:'Par Brazos Press',price:288,cat:200},{id:34,name:'Soporte para Piernas',price:55,cat:200},{id:33,name:'Soporte Fondos Paralela',price:50,cat:200},
   // 13 — Accesorios Estructura
@@ -231,13 +231,22 @@ const P=[
   {id:95,name:'Suelo Caucho 1×1 m',price:25,cat:5},{id:6,name:'Suelo Césped 35 mm',price:14,cat:5}
 ];
 
-// Steps
-const STEPS=[{type:'model',label:'Modelo'},{type:'color',label:'Color'},...CATS.map(c=>({type:'cat',catId:c.id,label:c.short})),{type:'transport',label:'Transporte'},{type:'comments',label:'Comentarios'},{type:'summary',label:'Resumen'}];
-const TOTAL_STEPS=STEPS.length;
+// Steps (rebuilt when data updates)
+function buildSteps(){return[{type:'model',label:'Modelo'},{type:'color',label:'Color'},...CATS.map(c=>({type:'cat',catId:c.id,label:c.short})),{type:'transport',label:'Transporte'},{type:'comments',label:'Comentarios'},{type:'summary',label:'Resumen'}]}
+let STEPS=buildSteps();
+let TOTAL_STEPS=STEPS.length;
 
 let cur=0,selModel=null,selColor=null,cart={},showIVA=false;
 let tCP='',tKm=null,tCost=0,wantT=false,comments='';
 let leadName='',leadPhone='',leadEmail='';
+
+// Load fresh product data from JSON (falls back to hardcoded above)
+fetch('products.json?_='+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  if(d.models)MODELS=d.models;
+  if(d.categories){CATS=d.categories;STEPS=buildSteps();TOTAL_STEPS=STEPS.length}
+  if(d.products)P=d.products;
+  render();
+}).catch(()=>{/* use hardcoded fallback */});
 
 // Province names for CP lookup
 const PROV_NAME={'01':'Álava','02':'Albacete','03':'Alicante','04':'Almería','05':'Ávila','06':'Badajoz','07':'Baleares','08':'Barcelona','09':'Burgos','10':'Cáceres','11':'Cádiz','12':'Castellón','13':'Ciudad Real','14':'Córdoba','15':'A Coruña','16':'Cuenca','17':'Girona','18':'Granada','19':'Guadalajara','20':'Guipúzcoa','21':'Huelva','22':'Huesca','23':'Jaén','24':'León','25':'Lleida','26':'La Rioja','27':'Lugo','28':'Madrid','29':'Málaga','30':'Murcia','31':'Navarra','32':'Ourense','33':'Asturias','34':'Palencia','35':'Las Palmas','36':'Pontevedra','37':'Salamanca','38':'S.C. Tenerife','39':'Cantabria','40':'Segovia','41':'Sevilla','42':'Soria','43':'Tarragona','44':'Teruel','45':'Toledo','46':'Valencia','47':'Valladolid','48':'Vizcaya','49':'Zamora','50':'Zaragoza','51':'Ceuta','52':'Melilla'};
@@ -258,7 +267,7 @@ function nxLbl(){return cur>=TOTAL_STEPS-2?'Ver resumen →':`${STEPS[cur+1].lab
 
 function renderProgress(){
   document.getElementById('progress').innerHTML=STEPS.map((_,i)=>`<div class="prog-seg ${i<cur?'done':i===cur?'active':''}"></div>`).join('');
-  document.getElementById('step-label').innerHTML=`<strong>Paso ${cur+1} de ${TOTAL_STEPS}: ${STEPS[cur].label}</strong><span style="font-size:11px;color:var(--border)">v1.6</span>`;
+  document.getElementById('step-label').innerHTML=`<strong>Paso ${cur+1} de ${TOTAL_STEPS}: ${STEPS[cur].label}</strong><span style="font-size:11px;color:var(--border)">v1.7</span>`;
 }
 
 function navTop(){return`<div class="nav nav-top"><button class="btn btn-outline btn-sm" onclick="prev()" ${cur===0?'disabled':''}>← Anterior</button><button class="btn btn-primary btn-sm" onclick="next()">${nxLbl()}</button></div>`}
