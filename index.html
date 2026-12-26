@@ -249,7 +249,7 @@ function isIsland(cp){const p=cp.substring(0,2);return['35','38','51','52'].incl
 function fmt(n){return n.toLocaleString('es-ES')}
 function img(p){const tid=p.t||p.id;if(NI.has(tid))return'<div class="athumb-ph">📦</div>';return`<img class="athumb" src="imgs/acc-${typeof p.id==='string'?p.t:p.id}.webp" alt="" loading="lazy">`}
 function cc(cid){return Object.entries(cart).filter(([pid])=>P.find(x=>String(x.id)===String(pid))?.cat===cid).reduce((s,[,q])=>s+q,0)}
-function getT(){const m=MODELS.find(x=>x.id===selModel);return(m?m.price:0)+(selColor?CC:0)+Object.entries(cart).reduce((s,[pid,q])=>{const p=P.find(x=>String(x.id)===String(pid));return s+(p?p.price*q:0)},0)+(wantT?tCost:0)}
+function getT(){const m=MODELS.find(x=>x.id===selModel);return(m?m.price:0)+(selColor?CC:0)+Object.entries(cart).reduce((s,[pid,q])=>{const p=P.find(x=>String(x.id)===String(pid));return s+(p?p.price*q:0)},0)}
 
 function goTo(i){cur=i;render();window.scrollTo(0,0)}
 function next(){if(cur<TOTAL_STEPS-1){cur++;render();window.scrollTo(0,0)}}
@@ -258,7 +258,7 @@ function nxLbl(){return cur>=TOTAL_STEPS-2?'Ver resumen →':`${STEPS[cur+1].lab
 
 function renderProgress(){
   document.getElementById('progress').innerHTML=STEPS.map((_,i)=>`<div class="prog-seg ${i<cur?'done':i===cur?'active':''}"></div>`).join('');
-  document.getElementById('step-label').innerHTML=`<strong>Paso ${cur+1} de ${TOTAL_STEPS}: ${STEPS[cur].label}</strong><span style="font-size:11px;color:var(--border)">v1.5</span>`;
+  document.getElementById('step-label').innerHTML=`<strong>Paso ${cur+1} de ${TOTAL_STEPS}: ${STEPS[cur].label}</strong><span style="font-size:11px;color:var(--border)">v1.6</span>`;
 }
 
 function navTop(){return`<div class="nav nav-top"><button class="btn btn-outline btn-sm" onclick="prev()" ${cur===0?'disabled':''}>← Anterior</button><button class="btn btn-primary btn-sm" onclick="next()">${nxLbl()}</button></div>`}
@@ -305,14 +305,17 @@ function renderPanel(){
     h+=navBot('<button class="btn-ghost" onclick="next()">Saltar</button>');
 
   }else if(s.type==='transport'){
-    h+=`<h1 class="title">🚚 Transporte</h1><p class="sub">Código postal de destino</p>`;
+    h+=`<h1 class="title">🚚 Transporte</h1><p class="sub">Información sobre el envío</p>`;
     h+=navTop();
-    h+=`<div class="cp-wrap"><input class="cp-input" id="cpI" type="text" maxlength="5" inputmode="numeric" placeholder="00000" value="${tCP}">`;
-    if(tCP.length===5&&isIsland(tCP)){const pn=PROV_NAME[tCP.substring(0,2)]||'';h+=`<div class="cp-result"><div style="font-size:16px;color:var(--text);font-weight:600;margin-bottom:4px">${pn}</div><div style="margin-top:12px;padding:16px;background:var(--light-2);border-radius:var(--radius);font-size:15px;color:var(--text);text-align:center"><strong>Para este destino, consultar con Box Cube Gym</strong><br><span style="font-size:13px;color:var(--muted)">📞 604 98 90 88 · info@boxcubegym.com</span></div></div>`}
-    else if(tKm!==null){const pn=PROV_NAME[tCP.substring(0,2)]||'';h+=`<div class="cp-result"><div style="font-size:16px;color:var(--text);font-weight:600;margin-bottom:4px">${pn}</div><div class="cp-price">${fmt(tCost)} €</div><div class="cp-km">${fmt(tKm)} km desde Valencia</div></div>`}
-    else if(tCP.length===5)h+=`<p style="margin-top:12px;color:#c62828;font-size:14px">CP no reconocido</p>`;
-    h+=`</div>`;
-    h+=navBot('<button class="btn-ghost" onclick="wantT=false;tCost=0;next()">Sin transporte</button>');
+    h+=`<div style="padding:24px;background:var(--light);border-radius:var(--radius);text-align:center;max-width:600px;margin:0 auto">
+      <div style="font-size:48px;margin-bottom:16px">🚛</div>
+      <h3 style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--dark);margin:0 0 12px">El transporte se presupuestará a medida</h3>
+      <p style="font-size:15px;color:var(--text);line-height:1.6;margin:0 0 16px">El precio del transporte depende de la localidad de destino, las condiciones de acceso al lugar de instalación y otros factores logísticos. Nuestro equipo comercial te proporcionará un presupuesto detallado de transporte cuando contactes con nosotros.</p>
+      <div style="padding:12px 16px;background:var(--dark);border-radius:8px;display:inline-block">
+        <span style="color:#fff;font-size:14px;font-weight:600">📞 604 98 90 88 · info@boxcubegym.com</span>
+      </div>
+    </div>`;
+    h+=navBot();
 
   }else if(s.type==='comments'){
     h+=`<h1 class="title">💬 Comentarios</h1><p class="sub">¿Necesitas algo más? Escribe aquí lo que quieras añadir a tu presupuesto.</p>`;
@@ -337,7 +340,7 @@ function renderPanel(){
       for(const[pid,qty]of items){const p=P.find(x=>String(x.id)===String(pid));if(!p)continue;const lbl=p.w?`${p.name} ${p.w}${qty>1?' ×'+qty:''}`:qty>1?`${p.name} ×${qty}`:p.name;h+=sl(lbl,p.price*qty*mul)}
       h+=`</div>`;
     }
-    if(wantT&&tCost>0)h+=`<div class="ssec"><div class="ssec-t">🚚 Transporte</div>${sl('CP '+tCP+' — '+fmt(tKm)+' km',tCost*mul)}</div>`;
+    h+=`<div class="ssec"><div class="ssec-t">🚚 Transporte</div><div class="sline"><span class="sl" style="font-style:italic;color:var(--muted)">Se presupuestará a medida según localidad y acceso</span><span class="sv">—</span></div></div>`;
     h+=`<div class="sline total"><span class="sl">TOTAL ${showIVA?'(IVA incl.)':'(sin IVA)'}</span><span class="sv">${fmt(Math.round(getT()*mul))} €</span></div></div>`;
     if(comments.trim())h+=`<div style="margin-top:16px;padding:16px;background:#fff;border:1px solid var(--border);border-radius:var(--radius)"><p style="font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px">Comentarios del cliente</p><p style="font-size:14px">${comments.replace(/</g,'&lt;')}</p></div>`;
     h+=`<p style="margin-top:14px;color:var(--muted);font-size:14px"><strong>Plazo de entrega:</strong> varía según configuración. Contactaremos para confirmarlo.</p>`;
@@ -531,7 +534,11 @@ async function generatePDF(){
     for(const[pid,qty]of items){const p=P.find(x=>String(x.id)===String(pid));if(!p)continue;tRow(p.w?p.name+' '+p.w:p.name,p.price,qty,p.price*qty)}
   }
 
-  if(wantT&&tCost>0){tSec('Transporte');const pn=PROV_NAME[tCP.substring(0,2)]||'';tRow('Envio a '+pn+' (CP '+tCP+') - '+fmtPdf(tKm)+' km',tCost,1,tCost)}
+  // Transporte
+  tSec('Transporte');
+  pg();doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(...DK);
+  doc.text('Se presupuestar\u00E1 a medida seg\u00FAn localidad y condiciones de acceso.',mg,y);y+=6;
+  doc.setFont('helvetica','normal');
 
   // ═══ TOTALS ═══
   y+=6;pg();
